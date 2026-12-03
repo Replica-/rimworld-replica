@@ -1,0 +1,68 @@
+{
+  "folders": [
+    { "name": "Workspace (scripts, docs)", "path": "." },
+    { "name": "RimWorld Replica Portraits & Markers", "path": "Mods/rimworld-replica-portraits-markers" },
+    { "name": "RimWorld Data (vanilla defs, read-only reference)", "path": "D:/SteamLibrary/steamapps/common/RimWorld/Data" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/bin": true,
+      "**/obj": true
+    },
+    "files.associations": {
+      "*.xml": "xml"
+    },
+    "dotnet.defaultSolution": "rimworld-replica.sln",
+    "xml.format.splitAttributes": "preserve"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-dotnettools.csdevkit",
+      "ms-dotnettools.csharp",
+      "redhat.vscode-xml"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build all mods",
+        "type": "process",
+        "command": "dotnet",
+        "args": ["build", "${workspaceFolder:Workspace (scripts, docs)}/rimworld-replica.sln", "-c", "Release"],
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": "$msCompile"
+      },
+      {
+        "label": "Launch RimWorld",
+        "type": "process",
+        "command": "D:/SteamLibrary/steamapps/common/RimWorld/RimWorldWin64.exe",
+        "problemMatcher": []
+      },
+      {
+        "label": "Build and launch RimWorld",
+        "dependsOrder": "sequence",
+        "dependsOn": ["Build all mods", "Launch RimWorld"],
+        "problemMatcher": []
+      },
+      {
+        "label": "Link mods into RimWorld",
+        "type": "process",
+        "command": "powershell",
+        "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder:Workspace (scripts, docs)}/scripts/link-mods.ps1"],
+        "problemMatcher": []
+      },
+      {
+        "label": "New mod",
+        "type": "process",
+        "command": "powershell",
+        "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder:Workspace (scripts, docs)}/scripts/new-mod.ps1", "-Name", "${input:modName}", "-Title", "${input:modTitle}"],
+        "problemMatcher": []
+      }
+    ],
+    "inputs": [
+      { "id": "modName", "type": "promptString", "description": "Folder name (lowercase-with-dashes)", "default": "rimworld-replica-" },
+      { "id": "modTitle", "type": "promptString", "description": "Mod name shown in RimWorld", "default": "RimWorld Replica " }
+    ]
+  }
+}

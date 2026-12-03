@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Mods", "Mods", "{F04D1AB2-64F7-4CEC-AAC6-6C1CFD7CBF68}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RimWorldReplica", "Mods\rimworld-replica-portraits-markers\Source\RimWorldReplica\RimWorldReplica.csproj", "{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A} = {F04D1AB2-64F7-4CEC-AAC6-6C1CFD7CBF68}
+	EndGlobalSection
+EndGlobal

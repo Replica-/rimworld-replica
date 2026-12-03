@@ -1,0 +1,26 @@
+# RimWorld Replica
+
+My RimWorld 1.6 mods, one workspace. Each mod lives in its own folder under `Mods/`.
+
+| Mod | Folder | What it does |
+|---|---|---|
+| RimWorld Replica Portraits & Markers | `Mods/rimworld-replica-portraits-markers` | Mechs and animals on the colonist bar, adjustable bar layout and portraits, need bars, colour-coded mood, work-target and weapon icons, lighting, and markers (by hand or by rules) on portraits and over pawns. Settings with a live preview. |
+
+## Setup
+
+- RimWorld at `D:\SteamLibrary\steamapps\common\RimWorld` and the Harmony mod from the Steam Workshop. If either moves, change the paths in `Directory.Build.props`.
+- .NET SDK 8 (builds the .NET Framework 4.7.2 DLLs RimWorld needs).
+- Open `rimworld-replica.code-workspace` in VS Code.
+
+## Everyday use (VS Code: Terminal > Run Task)
+
+- **Build all mods** (Ctrl+Shift+B): builds every mod into its `1.6/Assemblies` folder.
+- **Build and launch RimWorld**.
+- **Link mods into RimWorld**: links each `Mods/*` folder into the game's `Mods` folder, so the game loads them straight from here. Run it after cloning on a new PC.
+- **New mod**: asks for a folder name and title, then creates the mod (About.xml, C# project with Harmony, Defs), adds it to the solution and workspace, and links it into the game.
+
+Restart RimWorld after building: the game only loads mod code at startup.
+
+## Credits
+
+Marker icons in `Mods/rimworld-replica-portraits-markers/Textures/Replica/Icons` are from [game-icons.net](https://game-icons.net) (Lorc, Delapouite and other contributors), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See that mod's `ICON-CREDITS.txt`.

@@ -1,0 +1,10 @@
+# Build output (rebuilt by "dotnet build"; the game loads the DLL from each mod's 1.6\Assemblies)
+**/bin/
+**/obj/
+Mods/*/1.6/Assemblies/*.dll
+Mods/*/1.6/Assemblies/*.pdb
+
+# Editors
+.vs/
+*.user
+*.suo

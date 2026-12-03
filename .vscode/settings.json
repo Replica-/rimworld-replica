@@ -1,0 +1,6 @@
+{
+  // Each mod already has its own folder in the workspace, so hide Mods here to avoid showing it twice.
+  "files.exclude": {
+    "Mods": true
+  }
+}

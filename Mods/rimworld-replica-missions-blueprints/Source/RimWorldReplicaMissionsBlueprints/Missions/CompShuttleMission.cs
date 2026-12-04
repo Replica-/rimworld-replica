@@ -28,6 +28,8 @@ namespace RimWorldReplicaMissionsBlueprints
         public List<SupplyEntry> supplies = new List<SupplyEntry>();
         public bool rememberMission = true;
         public bool crewMayUseSupplies = true;
+        public bool autoSelectSupplies = false;
+        public float supplyDays = 7f;
 
         private CompTransporter transporter;
         public CompTransporter Transporter => transporter ?? (transporter = parent.TryGetComp<CompTransporter>());
@@ -44,6 +46,8 @@ namespace RimWorldReplicaMissionsBlueprints
             Scribe_Collections.Look(ref supplies, "missionSupplies", LookMode.Deep);
             Scribe_Values.Look(ref rememberMission, "rememberMission", true);
             Scribe_Values.Look(ref crewMayUseSupplies, "crewMayUseSupplies", true);
+            Scribe_Values.Look(ref autoSelectSupplies, "autoSelectSupplies", false);
+            Scribe_Values.Look(ref supplyDays, "supplyDays", 7f);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (crew == null) crew = new List<Pawn>();

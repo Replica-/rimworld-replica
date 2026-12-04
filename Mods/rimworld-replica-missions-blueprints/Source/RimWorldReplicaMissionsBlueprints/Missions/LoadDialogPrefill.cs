@@ -113,6 +113,33 @@ namespace RimWorldReplicaMissionsBlueprints
                 TooltipHandler.TipRegion(r1, "When you press Accept, save the crew and items picked here as this shuttle's mission. Next time this window opens with them already ticked (only what's missing from the shuttle).\n\nUntick to forget the mission.");
                 Widgets.CheckboxLabeled(r2, "Crew use shuttle supplies", ref comp.crewMayUseSupplies);
                 TooltipHandler.TipRegion(r2, "While on the same map as the shuttle, the pawns in its mission take food, medicine (and other \"carry in inventory\" items) and scheduled drugs from it when they need them. See Mod Settings for details.");
+
+                // Between Reset and Accept: automatic travel supplies.
+                float aLeft = rect.width / 2f + 80f + 15f;
+                float aRight = rect.width - 160f - 15f;
+                if (aRight - aLeft < 140f) return;
+                Rect a1 = new Rect(aLeft, y - 2f, aRight - aLeft, 22f);
+                Rect a2 = new Rect(aLeft, y + 20f, aRight - aLeft, 22f);
+                bool loading = comp.Transporter.LoadingInProgressOrReadyToLaunch;
+                bool auto = comp.autoSelectSupplies;
+                Widgets.CheckboxLabeled(a1, "Automatically select travel supplies", ref auto, disabled: loading);
+                TooltipHandler.TipRegion(a1, loading
+                    ? "Only before loading starts. Cancel the load to use this."
+                    : "Pick food and medicine for whoever is selected, for the number of days below: enough food for each pawn (food that won't spoil first), 2 medicine per person and hemogen for hemogenic pawns, within the shuttle's mass limit.\n\nIt re-picks when you change who's going or the days; you can still adjust the food and medicine by hand afterwards.");
+                if (auto != comp.autoSelectSupplies)
+                {
+                    comp.autoSelectSupplies = auto;
+                    AutoTravelSupplies.Invalidate(__instance);
+                }
+                if (comp.autoSelectSupplies && !loading)
+                {
+                    float days = Widgets.HorizontalSlider(a2, comp.supplyDays, 1f, 30f, true, "Supplies for " + Mathf.RoundToInt(comp.supplyDays) + " days", null, null, 1f);
+                    if (!Mathf.Approximately(days, comp.supplyDays))
+                    {
+                        comp.supplyDays = days;
+                        AutoTravelSupplies.Invalidate(__instance);
+                    }
+                }
             }
         }
     }

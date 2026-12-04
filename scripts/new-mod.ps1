@@ -46,6 +46,25 @@ Write-File "$modDir\About\About.xml" @"
   <description>$titleXml</description>
 </ModMetaData>
 "@
+Write-File "$modDir\README.md" @"
+# $Title
+
+A RimWorld 1.6 mod.
+
+## Features
+
+-
+
+## Requirements
+
+- RimWorld 1.6
+- [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
+
+## Building
+
+See the [workspace README](../../README.md). In VS Code, run **Build all mods** (Ctrl+Shift+B). The DLL goes into ``1.6/Assemblies``. Restart RimWorld afterwards.
+"@
+
 New-Item -ItemType Directory -Force "$modDir\Defs" | Out-Null
 Write-File "$modDir\Defs\.gitkeep" ''
 

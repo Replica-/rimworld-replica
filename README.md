@@ -4,7 +4,7 @@ My RimWorld 1.6 mods, one workspace. Each mod lives in its own folder under `Mod
 
 | Mod | Folder | What it does |
 |---|---|---|
-| RimWorld Replica Portraits & Markers | `Mods/rimworld-replica-portraits-markers` | Mechs and animals on the colonist bar, adjustable bar layout and portraits, need bars, colour-coded mood, work-target and weapon icons, lighting, and markers (by hand or by rules) on portraits and over pawns. Settings with a live preview. |
+| [RimWorld Replica Portraits & Markers](Mods/rimworld-replica-portraits-markers/README.md) | `Mods/rimworld-replica-portraits-markers` | Mechs and animals on the colonist bar, adjustable bar layout and portraits, need bars, colour-coded mood, work-target and weapon icons, lighting, and markers (by hand or by rules) on portraits and over pawns. Settings with a live preview. |
 
 ## Setup
 
@@ -17,7 +17,7 @@ My RimWorld 1.6 mods, one workspace. Each mod lives in its own folder under `Mod
 - **Build all mods** (Ctrl+Shift+B): builds every mod into its `1.6/Assemblies` folder.
 - **Build and launch RimWorld**.
 - **Link mods into RimWorld**: links each `Mods/*` folder into the game's `Mods` folder, so the game loads them straight from here. Run it after cloning on a new PC.
-- **New mod**: asks for a folder name and title, then creates the mod (About.xml, C# project with Harmony, Defs), adds it to the solution and workspace, and links it into the game.
+- **New mod**: asks for a folder name and title, then creates the mod (About.xml, README, C# project with Harmony, Defs), adds it to the solution and workspace, and links it into the game.
 
 Restart RimWorld after building: the game only loads mod code at startup.
 

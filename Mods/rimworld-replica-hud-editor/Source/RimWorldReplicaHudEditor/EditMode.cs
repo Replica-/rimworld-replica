@@ -37,6 +37,7 @@ namespace RimWorldReplicaHudEditor
                 Rect? b = e.bounds();
                 if (!b.HasValue) continue;
                 Rect screen = Hud.ScreenRect(e, b.Value);
+                if (e.handleStrip) screen = new Rect(screen.x, screen.y - 20f, screen.width, 18f);
                 if (screen.width < 24f) screen.xMin = screen.xMax - 24f;
                 if (screen.height < 20f) screen.height = 20f;
                 yield return (e, screen, b.Value);

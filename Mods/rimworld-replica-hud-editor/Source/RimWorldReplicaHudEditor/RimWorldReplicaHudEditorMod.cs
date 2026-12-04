@@ -63,6 +63,12 @@ namespace RimWorldReplicaHudEditor
         public Color windowFill, windowBorder, sectionFill, sectionBorder;
         public Color highlight = Color.white;
         public bool themeColoursSet;
+        public bool tabColours;
+        public Color tabFill = new Color(0.13f, 0.15f, 0.18f, 0.95f);
+        public Color tabHover = new Color(0.22f, 0.26f, 0.32f, 0.95f);
+        public Color tabActive = new Color(0.28f, 0.36f, 0.46f, 0.95f);
+        public Color tabBorder = new Color(0.3f, 0.34f, 0.4f, 1f);
+        public Color tabText = Color.white;
 
         // Pawn info
         public bool pawnHud = true;
@@ -117,6 +123,12 @@ namespace RimWorldReplicaHudEditor
             Scribe_Values.Look(ref sectionFill, "sectionFill");
             Scribe_Values.Look(ref sectionBorder, "sectionBorder");
             Scribe_Values.Look(ref highlight, "highlight", Color.white);
+            Scribe_Values.Look(ref tabColours, "tabColours");
+            Scribe_Values.Look(ref tabFill, "tabFill", new Color(0.13f, 0.15f, 0.18f, 0.95f));
+            Scribe_Values.Look(ref tabHover, "tabHover", new Color(0.22f, 0.26f, 0.32f, 0.95f));
+            Scribe_Values.Look(ref tabActive, "tabActive", new Color(0.28f, 0.36f, 0.46f, 0.95f));
+            Scribe_Values.Look(ref tabBorder, "tabBorder", new Color(0.3f, 0.34f, 0.4f, 1f));
+            Scribe_Values.Look(ref tabText, "tabText", Color.white);
 
             Scribe_Values.Look(ref pawnHud, "pawnHud", true);
             Scribe_Values.Look(ref pawnHudSkills, "pawnHudSkills", true);

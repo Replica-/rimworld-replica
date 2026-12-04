@@ -18,6 +18,8 @@ namespace RimWorldReplicaHudEditor
         public bool scalable = true;
         public bool atTop;           // pushed down while main tab buttons sit along the top
         public Func<Rect?> bounds;   // null result = not on screen now
+        public string parent;        // moves along with this element as well as on its own
+        public bool handleStrip;     // grab it by a strip above it (its children cover the rest)
 
         public Vector2 PivotPoint(Rect r)
         {
@@ -43,6 +45,12 @@ namespace RimWorldReplicaHudEditor
         public const string Mouseover = "mouseover";
         public const string PawnHud = "pawnHud";
         public const string BodyHealth = "bodyHealth";
+        public const string Toggles = "toggles";
+        public const string TimeSpeed = "timeSpeed";
+        public const string Date = "date";
+        public const string Weather = "weather";
+        public const string Temperature = "temperature";
+        public const string Conditions = "conditions";
 
         public static float lettersBaseY = -1f;
 
@@ -59,7 +67,13 @@ namespace RimWorldReplicaHudEditor
                 bounds = () => new Rect(Verse.Messages.MessagesTopLeftStandard.x, Verse.Messages.MessagesTopLeftStandard.y, 480f, 110f) },
             new HudElement { key = Alerts, label = "Alerts", pivot = Pivot.BottomRight, bounds = AlertBounds },
             new HudElement { key = Letters, label = "Letters", pivot = Pivot.BottomRight, bounds = LetterBounds },
-            new HudElement { key = Controls, label = "Time, date, weather", pivot = Pivot.BottomRight, bounds = ControlBounds },
+            new HudElement { key = Controls, label = "Time, date, weather (all)", pivot = Pivot.BottomRight, bounds = ControlBounds, handleStrip = true },
+            new HudElement { key = Toggles, label = "Overlay toggles", pivot = Pivot.BottomRight, parent = Controls, bounds = () => ReadoutsPatch.BoundsOf(Toggles) },
+            new HudElement { key = TimeSpeed, label = "Time speed", pivot = Pivot.BottomRight, parent = Controls, bounds = () => ReadoutsPatch.BoundsOf(TimeSpeed) },
+            new HudElement { key = Date, label = "Date", pivot = Pivot.BottomRight, parent = Controls, bounds = () => ReadoutsPatch.BoundsOf(Date) },
+            new HudElement { key = Weather, label = "Weather", pivot = Pivot.BottomRight, parent = Controls, bounds = () => ReadoutsPatch.BoundsOf(Weather) },
+            new HudElement { key = Temperature, label = "Temperature", pivot = Pivot.BottomRight, parent = Controls, bounds = () => ReadoutsPatch.BoundsOf(Temperature) },
+            new HudElement { key = Conditions, label = "Game conditions", pivot = Pivot.BottomRight, parent = Controls, bounds = () => ReadoutsPatch.BoundsOf(Conditions) },
             new HudElement { key = Mouseover, label = "Mouse-over readout", pivot = Pivot.BottomLeft,
                 bounds = () => new Rect(10f, UI.screenHeight - 65f - 115f, 280f, 115f) },
             new HudElement { key = PawnHud, label = "Pawn HUD", pivot = Pivot.BottomLeft, scalable = false, bounds = () => PawnHudPanel.LastRect },
@@ -125,16 +139,17 @@ namespace RimWorldReplicaHudEditor
         // The element's transform in UI coordinates (identity when untouched).
         public static Matrix4x4 Transform(HudElement e, Rect? boundsNow = null)
         {
+            Matrix4x4 parentM = e.parent != null ? Transform(Get(e.parent)) : Matrix4x4.identity;
             ElementLayout l = RimWorldReplicaHudEditorMod.Settings.Layout(e.key);
             Vector2 off = l.offset + new Vector2(0f, TopShift(e));
             float s = e.scalable ? l.scale : 1f;
             if (Mathf.Approximately(s, 1f))
             {
-                return Matrix4x4.Translate(new Vector3(off.x, off.y, 0f));
+                return parentM * Matrix4x4.Translate(new Vector3(off.x, off.y, 0f));
             }
             Rect? b = boundsNow ?? e.bounds();
             Vector2 p = b.HasValue ? e.PivotPoint(b.Value) : Vector2.zero;
-            return Matrix4x4.Translate(new Vector3(off.x + p.x, off.y + p.y, 0f))
+            return parentM * Matrix4x4.Translate(new Vector3(off.x + p.x, off.y + p.y, 0f))
                 * Matrix4x4.Scale(new Vector3(s, s, 1f))
                 * Matrix4x4.Translate(new Vector3(-p.x, -p.y, 0f));
         }

@@ -58,6 +58,12 @@ namespace RimWorldReplicaHudEditor
             S.sectionBorder = p.sectionBorder;
             S.highlight = p.highlight;
             S.themeColoursSet = true;
+            // Main tab bar colours to match.
+            S.tabFill = p.sectionFill;
+            S.tabHover = Color.Lerp(p.sectionFill, p.highlight, 0.18f);
+            S.tabActive = Color.Lerp(p.sectionFill, p.windowBorder, 0.45f);
+            S.tabBorder = p.sectionBorder;
+            S.tabText = Color.white;
         }
 
         public static void Fill(Rect rect, Color fill, Color border)

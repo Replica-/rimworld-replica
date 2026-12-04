@@ -24,7 +24,7 @@ Click the **drag button** in the bottom-right toolbar (or set a hotkey in Option
 - **Right-click** it to hide or show it, reset its position or size, or pick a size.
 - **Done** (or Esc) leaves edit mode. **Reset all** puts everything back.
 
-Movable parts: the colonist bar, resources, messages, alerts, letters, the time/date/weather block, the mouse-over readout, and this mod's pawn HUD and body health panels. Hidden parts still show as a red outline in edit mode, so you can bring them back. Mod Settings also lists every part with a show checkbox and a reset button.
+Movable parts: the colonist bar, resources, messages, alerts, letters, the mouse-over readout, this mod's pawn HUD and body health panels, and the bottom-right block. Each piece of that block can also be moved on its own: overlay toggles, time speed, date, weather, temperature and game conditions. Grab the whole block by the strip labelled "Time, date, weather (all)" just above it. A piece you move leaves the block, and the pieces above it close the gap. Hidden parts still show as a red outline in edit mode, so you can bring them back. Mod Settings also lists every part with a show checkbox and a reset button.
 
 ## Main tab buttons
 
@@ -37,6 +37,8 @@ Turn off any of: the overlay and zone toggles, the time speed buttons, the date,
 ## Colour theme
 
 Turn on **Use my own window and panel colours**, pick a preset (Vanilla, Midnight, Slate blue, Mint, Warm brass, Glass) and adjust the window background and border, panel sections and their borders, and the mouse-over highlight, each with red, green, blue and opacity sliders.
+
+**Colour the main tab buttons too** draws the bottom (and top) tab buttons as flat panels in your colours: normal, under the mouse, the open tab, borders and text. Choosing a preset sets these to match.
 
 ## Pawn info
 

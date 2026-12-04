@@ -124,6 +124,17 @@ namespace RimWorldReplicaHudEditor
                 ColourRow(list, "Panel sections", ref S.sectionFill);
                 ColourRow(list, "Panel section borders", ref S.sectionBorder);
                 ColourRow(list, "Mouse-over highlight", ref S.highlight);
+                list.Gap(6f);
+                list.CheckboxLabeled("Colour the main tab buttons too", ref S.tabColours,
+                    "Draws the bottom (and top) tab buttons as flat panels in these colours instead of the game's dark buttons. Presets set these to match.");
+                if (S.tabColours)
+                {
+                    ColourRow(list, "  Tab button", ref S.tabFill);
+                    ColourRow(list, "  Tab under the mouse", ref S.tabHover);
+                    ColourRow(list, "  Open tab", ref S.tabActive);
+                    ColourRow(list, "  Tab borders", ref S.tabBorder);
+                    ColourRow(list, "  Tab text", ref S.tabText);
+                }
             }
 
             // ---- Pawn info ----

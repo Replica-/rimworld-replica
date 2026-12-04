@@ -7,12 +7,12 @@ A RimWorld 1.7 mod: save where your pawns should stand in a fight, as several na
 1. Draft your pawns.
 2. Move them into position.
 3. Press **Save positions** to save where they all stand, as a named set.
-4. Later, click that set's button in the **top-left corner** of the screen: everyone in it is drafted again and walks back to their spot.
+4. Later, click that set's button **under the colonist bar**: everyone in it is drafted again and walks back to their spot.
 
 ## Saving a set
 
 1. Draft your colonists (and mechs) and move them where they should stand.
-2. Select them and press **Save positions** (top-left panel, or the button on the pawns), then choose:
+2. Select them and press **Save positions** (under the colonist bar, or the button on the pawns), then choose:
    - **New position set...** and give it a name.
    - **Update "set"**: adds the selected pawns to a set, or moves their spots to where they stand now. Everyone else in the set keeps their spot.
    - **Replace "set"**: the set becomes only the selected pawns, at these spots.
@@ -21,7 +21,7 @@ A RimWorld 1.7 mod: save where your pawns should stand in a fight, as several na
 
 Each of these drafts everyone in the set and sends them to their spots:
 
-- **Top-left panel:** one button per set, always on screen while you're looking at the map. Click a set to man it; hover to see the spots; right-click to release it, update it with the selected pawns, or manage sets. While pawns are selected, a **Save positions** button appears below the sets. You can move the panel or turn it off in Mod Settings.
+- **Under the colonist bar:** a row of buttons, one per set, always on screen while you're looking at the map. Click a set to man it; hover to see the spots; right-click to release it, update it with the selected pawns, or manage sets. While pawns are selected, a **Save positions** button joins the row. Mod Settings can move the row lower, put it in the top-left corner instead, or turn it off.
 - **Man: set name** buttons appear when you select any colonist or mech, one per set. Hover over one to see the spots and a line from each pawn to theirs. Right-click it to release the set or manage your sets.
 - The **castle button** in the bottom-right toolbar (by the zone and room toggles) mans or releases any set without selecting anyone first.
 - **Hotkeys:** the first five sets can each have a key. Set them in Options > Keyboard under "man position set 1-5"; they're unassigned by default.
@@ -42,7 +42,7 @@ Hover over a set to see its spots on the map. Sets are saved with your game, for
 
 ## Settings
 
-Mod Settings let you move or turn off the top-left panel, turn off the buttons on pawns or the toolbar button, and choose how many Man buttons show on pawns (6 by default).
+Mod Settings let you place the set buttons under the colonist bar (with an adjustable gap) or in the top-left corner, or turn them off; turn off the buttons on pawns or the toolbar button, and choose how many Man buttons show on pawns (6 by default).
 
 ## Requirements
 

@@ -60,15 +60,20 @@ namespace RimWorldReplicaHudEditor
 
         // Colour theme
         public bool themeEnabled;
-        public Color windowFill, windowBorder, sectionFill, sectionBorder;
-        public Color highlight = Color.white;
         public bool themeColoursSet;
-        public bool tabColours;
-        public Color tabFill = new Color(0.13f, 0.15f, 0.18f, 0.95f);
+        public SurfaceStyle windowStyle = new SurfaceStyle();
+        public SurfaceStyle sectionStyle = new SurfaceStyle();
+        public SurfaceStyle tabStyle = new SurfaceStyle();
+        public SurfaceStyle hudStyle = new SurfaceStyle();
+        public Color highlight = Color.white;
+        public bool tabColours = true;
         public Color tabHover = new Color(0.22f, 0.26f, 0.32f, 0.95f);
         public Color tabActive = new Color(0.28f, 0.36f, 0.46f, 0.95f);
-        public Color tabBorder = new Color(0.3f, 0.34f, 0.4f, 1f);
         public Color tabText = Color.white;
+
+        // Sky dial
+        public bool skyDial = true;
+        public bool skyDialHidesReadouts = true;
 
         // Pawn info
         public bool pawnHud = true;
@@ -118,17 +123,17 @@ namespace RimWorldReplicaHudEditor
 
             Scribe_Values.Look(ref themeEnabled, "themeEnabled");
             Scribe_Values.Look(ref themeColoursSet, "themeColoursSet");
-            Scribe_Values.Look(ref windowFill, "windowFill");
-            Scribe_Values.Look(ref windowBorder, "windowBorder");
-            Scribe_Values.Look(ref sectionFill, "sectionFill");
-            Scribe_Values.Look(ref sectionBorder, "sectionBorder");
+            Scribe_Deep.Look(ref windowStyle, "windowStyle");
+            Scribe_Deep.Look(ref sectionStyle, "sectionStyle");
+            Scribe_Deep.Look(ref tabStyle, "tabStyle");
+            Scribe_Deep.Look(ref hudStyle, "hudStyle");
             Scribe_Values.Look(ref highlight, "highlight", Color.white);
-            Scribe_Values.Look(ref tabColours, "tabColours");
-            Scribe_Values.Look(ref tabFill, "tabFill", new Color(0.13f, 0.15f, 0.18f, 0.95f));
+            Scribe_Values.Look(ref tabColours, "tabColours2", true);
             Scribe_Values.Look(ref tabHover, "tabHover", new Color(0.22f, 0.26f, 0.32f, 0.95f));
             Scribe_Values.Look(ref tabActive, "tabActive", new Color(0.28f, 0.36f, 0.46f, 0.95f));
-            Scribe_Values.Look(ref tabBorder, "tabBorder", new Color(0.3f, 0.34f, 0.4f, 1f));
             Scribe_Values.Look(ref tabText, "tabText", Color.white);
+            Scribe_Values.Look(ref skyDial, "skyDial", true);
+            Scribe_Values.Look(ref skyDialHidesReadouts, "skyDialHidesReadouts", true);
 
             Scribe_Values.Look(ref pawnHud, "pawnHud", true);
             Scribe_Values.Look(ref pawnHudSkills, "pawnHudSkills", true);
@@ -150,6 +155,14 @@ namespace RimWorldReplicaHudEditor
             {
                 if (layouts == null) layouts = new List<ElementLayout>();
                 if (tabs == null) tabs = new List<TabEntry>();
+                if (windowStyle == null || sectionStyle == null || tabStyle == null || hudStyle == null)
+                {
+                    windowStyle = windowStyle ?? new SurfaceStyle();
+                    sectionStyle = sectionStyle ?? new SurfaceStyle();
+                    tabStyle = tabStyle ?? new SurfaceStyle();
+                    hudStyle = hudStyle ?? new SurfaceStyle();
+                    themeColoursSet = false;
+                }
             }
         }
     }

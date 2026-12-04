@@ -34,11 +34,28 @@ In Mod Settings, turn on **Arrange the main tab buttons myself**, then for each 
 
 Turn off any of: the overlay and zone toggles, the time speed buttons, the date, the weather, the temperature, and game conditions. If you turn off the overlay toggles, this mod's buttons go too; use the hotkey or Mod Settings to reach edit mode.
 
-## Colour theme
+## Look: colours, shading and gradients
 
-Turn on **Use my own window and panel colours**, pick a preset (Vanilla, Midnight, Slate blue, Mint, Warm brass, Glass) and adjust the window background and border, panel sections and their borders, and the mouse-over highlight, each with red, green, blue and opacity sliders.
+Turn on **Use my own look for windows, the tab bar and HUD panels**, then pick a preset (Vanilla, Midnight glass, Slate bevel, Mint fade, Warm brass, Sunset, Clear glass) and adjust from there. Each surface has its own style:
 
-**Colour the main tab buttons too** draws the bottom (and top) tab buttons as flat panels in your colours: normal, under the mouse, the open tab, borders and text. Choosing a preset sets these to match.
+- **Windows**
+- **Panel sections** inside windows
+- **Main tab buttons** (the bottom bar, and the top bar if you use one), plus their colour under the mouse, the open tab's colour and the text colour
+- **HUD panels**: the pawn HUD, body health picture and sky dial
+
+For each, choose the shading (**Flat**, **Gradient down**, **Gradient up**, **Gradient across**, **Bevel**, **Glass** or **Inner shadow**), the first and second colours, the border colour and the border width (0-4). A preview shows the result as you go. The mouse-over highlight colour can be changed too.
+
+## Sky dial
+
+A round window on the sky, bottom right by default:
+
+- The **sun and moon** travel across it through the day: up on the left at 6h, overhead at noon, down on the right at 18h. They set behind the ground at night.
+- The **sky colour** follows the daylight (night blue, dawn orange, day blue) and greys over under cloud. **Stars** come out at night, and an **aurora** shows when there is one.
+- A **weather picture**: clouds, rain, thunderstorm, dry lightning, snow, fog or dust. Heat shimmer shows in a heat wave or above 38°C, and a snowflake in a cold snap or below -15°C. Eclipse, toxic fallout and volcanic winter tint the sky.
+- Underneath: the **outdoor temperature** (coloured from cold blue to hot red), the weather and hour, and the date.
+- **Hover** for the time to the minute, daylight, the weather description, the temperature under the mouse, wind, and every active condition with time left.
+
+By default it replaces the separate weather, temperature and date readouts (Mod Settings can keep them). Move or resize it in HUD edit mode.
 
 ## Pawn info
 

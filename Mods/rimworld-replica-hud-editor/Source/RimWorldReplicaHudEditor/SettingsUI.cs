@@ -94,6 +94,15 @@ namespace RimWorldReplicaHudEditor
                 if (list.ButtonText("Back to the vanilla order", null, 0.4f)) S.tabs.Clear();
             }
 
+            // ---- Sky dial ----
+            Heading(list, "Sky dial");
+            list.CheckboxLabeled("Sky dial: day and night, weather, temperature and date in one place", ref S.skyDial,
+                "A round picture of the sky: the sun and moon move across it through the day, with stars at night and a weather picture (cloud, rain, storm, snow, fog, heat, cold). Temperature, time and date sit underneath; hover for details. Move or resize it in HUD edit mode.");
+            if (S.skyDial)
+            {
+                list.CheckboxLabeled("  Hide the separate weather, temperature and date readouts", ref S.skyDialHidesReadouts);
+            }
+
             // ---- Readouts ----
             Heading(list, "Bottom-right readouts");
             list.CheckboxLabeled("Overlay and zone toggles (and this mod's buttons)", ref S.showPlaySettings,
@@ -106,35 +115,41 @@ namespace RimWorldReplicaHudEditor
 
             // ---- Colour theme ----
             Heading(list, "Colour theme");
-            list.CheckboxLabeled("Use my own window and panel colours", ref S.themeEnabled);
+            list.CheckboxLabeled("Use my own look for windows, the tab bar and HUD panels", ref S.themeEnabled,
+                "Turn this on to use the styles below. Off = the game's own look.");
             if (S.themeEnabled)
             {
                 Theme.EnsureColours();
+                list.Label("Presets (each sets every style below; adjust from there):");
                 Rect presets = list.GetRect(28f);
                 float px = presets.x;
                 foreach (Theme.Preset p in Theme.Presets)
                 {
-                    float w = Text.CalcSize(p.name).x + 20f;
-                    Rect b = new Rect(px, presets.y, w, presets.height);
-                    if (Widgets.ButtonText(b, p.name)) Theme.ApplyPreset(p);
+                    float w = Text.CalcSize(p.name).x + 16f;
+                    if (px + w > presets.xMax)
+                    {
+                        presets = list.GetRect(28f);
+                        px = presets.x;
+                    }
+                    if (Widgets.ButtonText(new Rect(px, presets.y, w, presets.height), p.name)) p.apply();
                     px += w + 4f;
                 }
-                ColourRow(list, "Window background", ref S.windowFill);
-                ColourRow(list, "Window border", ref S.windowBorder);
-                ColourRow(list, "Panel sections", ref S.sectionFill);
-                ColourRow(list, "Panel section borders", ref S.sectionBorder);
-                ColourRow(list, "Mouse-over highlight", ref S.highlight);
                 list.Gap(6f);
-                list.CheckboxLabeled("Colour the main tab buttons too", ref S.tabColours,
-                    "Draws the bottom (and top) tab buttons as flat panels in these colours instead of the game's dark buttons. Presets set these to match.");
+                StyleEditor(list, "Windows", S.windowStyle, ref openStyle, 0);
+                StyleEditor(list, "Panel sections inside windows", S.sectionStyle, ref openStyle, 1);
+                list.CheckboxLabeled("Style the main tab buttons (bottom bar)", ref S.tabColours);
                 if (S.tabColours)
                 {
-                    ColourRow(list, "  Tab button", ref S.tabFill);
-                    ColourRow(list, "  Tab under the mouse", ref S.tabHover);
-                    ColourRow(list, "  Open tab", ref S.tabActive);
-                    ColourRow(list, "  Tab borders", ref S.tabBorder);
-                    ColourRow(list, "  Tab text", ref S.tabText);
+                    StyleEditor(list, "Main tab buttons", S.tabStyle, ref openStyle, 2);
+                    if (openStyle == 2)
+                    {
+                        ColourRow(list, "    Under the mouse", ref S.tabHover);
+                        ColourRow(list, "    Open tab", ref S.tabActive);
+                        ColourRow(list, "    Text", ref S.tabText);
+                    }
                 }
+                StyleEditor(list, "HUD panels (pawn HUD, body health, sky dial)", S.hudStyle, ref openStyle, 3);
+                ColourRow(list, "Mouse-over highlight", ref S.highlight);
             }
 
             // ---- Pawn info ----
@@ -189,6 +204,48 @@ namespace RimWorldReplicaHudEditor
             list.Label(text);
             Text.Font = GameFont.Small;
             list.GapLine(4f);
+        }
+
+        private static int openStyle = -1;
+
+        private static readonly string[] ShadeNames = { "Flat", "Gradient down", "Gradient up", "Gradient across", "Bevel", "Glass", "Inner shadow" };
+
+        // One surface: a preview you click to open its editor, then shading choices, colours and border.
+        private static void StyleEditor(Listing_Standard list, string label, SurfaceStyle st, ref int open, int id)
+        {
+            Rect row = list.GetRect(34f);
+            Rect preview = new Rect(row.x, row.y + 2f, 120f, 30f);
+            st.Draw(preview);
+            GUI.color = Color.white;
+            Widgets.Label(new Rect(row.x + 130f, row.y + 6f, row.width - 240f, 24f), label + " — " + ShadeNames[(int)st.shade]);
+            if (Widgets.ButtonText(new Rect(row.xMax - 100f, row.y + 2f, 100f, 28f), open == id ? "Close" : "Edit"))
+            {
+                open = open == id ? -1 : id;
+            }
+            if (open != id) return;
+
+            Rect shades = list.GetRect(28f);
+            float x = shades.x + 10f;
+            for (int i = 0; i < ShadeNames.Length; i++)
+            {
+                float w = Text.CalcSize(ShadeNames[i]).x + 14f;
+                if (x + w > shades.xMax)
+                {
+                    shades = list.GetRect(28f);
+                    x = shades.x + 10f;
+                }
+                Rect b = new Rect(x, shades.y, w, 26f);
+                if ((int)st.shade == i) Widgets.DrawBoxSolid(b, new Color(0.3f, 0.5f, 0.7f, 0.5f));
+                if (Widgets.ButtonText(b, ShadeNames[i], (int)st.shade != i)) st.shade = (Shade)i;
+                x += w + 4f;
+            }
+            ColourRow(list, st.UsesSecondColour ? "    First colour" : "    Colour", ref st.a);
+            if (st.UsesSecondColour) ColourRow(list, "    Second colour", ref st.b);
+            ColourRow(list, "    Border", ref st.border);
+            Rect bw = list.GetRect(24f);
+            Widgets.Label(new Rect(bw.x, bw.y, 170f, bw.height), "    Border width: " + Mathf.RoundToInt(st.borderWidth));
+            st.borderWidth = Mathf.Round(Widgets.HorizontalSlider(new Rect(bw.x + 220f, bw.y + 6f, 200f, 14f), st.borderWidth, 0f, 4f));
+            list.Gap(6f);
         }
 
         private static void ColourRow(Listing_Standard list, string label, ref Color c)

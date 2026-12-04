@@ -49,6 +49,7 @@ namespace RimWorldReplicaHudEditor
 
             Find.WindowStack.ImmediateWindow(0x52504855, r, WindowLayer.GameUI, () =>
             {
+                Theme.DrawHudPanel(r.AtZero());
                 Rect inner = r.AtZero().ContractedBy(Pad);
                 Text.Font = GameFont.Small;
                 Widgets.Label(new Rect(inner.x, inner.y, inner.width, 24f), pawn.LabelShortCap.Truncate(inner.width));
@@ -64,7 +65,7 @@ namespace RimWorldReplicaHudEditor
                 }
                 Text.Font = GameFont.Small;
                 GUI.color = Color.white;
-            }, doBackground: true, absorbInputAroundWindow: false, shadowAlpha: 0f);
+            }, doBackground: false, absorbInputAroundWindow: false, shadowAlpha: 0f);
         }
 
         private static string Subtitle(Pawn p)

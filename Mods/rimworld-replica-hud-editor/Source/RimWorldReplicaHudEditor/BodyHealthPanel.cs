@@ -64,8 +64,11 @@ namespace RimWorldReplicaHudEditor
             if (layout.hidden) return;
             Rect r = new Rect(home.position + layout.offset, home.size);
 
-            Find.WindowStack.ImmediateWindow(0x52424850, r, WindowLayer.GameUI, () => Draw(r.AtZero().ContractedBy(4f), pawn, s),
-                doBackground: true, absorbInputAroundWindow: false, shadowAlpha: 0f);
+            Find.WindowStack.ImmediateWindow(0x52424850, r, WindowLayer.GameUI, () =>
+            {
+                Theme.DrawHudPanel(r.AtZero());
+                Draw(r.AtZero().ContractedBy(4f), pawn, s);
+            }, doBackground: false, absorbInputAroundWindow: false, shadowAlpha: 0f);
         }
 
         private static void Draw(Rect inner, Pawn pawn, UiSettings s)

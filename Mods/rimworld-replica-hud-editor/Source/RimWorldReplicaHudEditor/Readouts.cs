@@ -26,6 +26,11 @@ namespace RimWorldReplicaHudEditor
         // Where each piece sat last frame, before any move (for edit-mode handles).
         private static readonly Dictionary<string, Rect> bounds = new Dictionary<string, Rect>();
 
+        public static string MouseTemperature()
+        {
+            try { return TemperatureString(); } catch { return null; }
+        }
+
         public static Rect? BoundsOf(string key) => bounds.TryGetValue(key, out Rect r) ? r : (Rect?)null;
 
         private delegate void Drawer(ref float y);
@@ -60,6 +65,8 @@ namespace RimWorldReplicaHudEditor
             if (Event.current.type == EventType.Layout) return false;
             UiSettings s = RimWorldReplicaHudEditorMod.Settings;
             Map map = Find.CurrentMap;
+            // The sky dial shows weather, temperature and date, so these can step aside.
+            bool dial = s.skyDial && s.skyDialHidesReadouts;
             float w = UI.screenWidth;
             float x = w - 200f;
             float y = UI.screenHeight - 35f;
@@ -75,17 +82,17 @@ namespace RimWorldReplicaHudEditor
                 GlobalControlsUtility.DoTimespeedControls(x, 200f, ref yy);
                 yy -= 4f;
             });
-            Piece(Hud.Date, s.showDate, x, 200f, ref y, 26f, (ref float yy) => GlobalControlsUtility.DoDate(x, 200f, ref yy));
+            Piece(Hud.Date, s.showDate && !dial, x, 200f, ref y, 26f, (ref float yy) => GlobalControlsUtility.DoDate(x, 200f, ref yy));
             if (!map.IsPocketMap)
             {
-                Piece(Hud.Weather, s.showWeather, w - 222f, 222f, ref y, 26f, (ref float yy) =>
+                Piece(Hud.Weather, s.showWeather && !dial, w - 222f, 222f, ref y, 26f, (ref float yy) =>
                 {
                     Rect weather = new Rect(x - 22f, yy - 26f, 230f, 26f);
                     map.weatherManager.DoWeatherGUI(weather);
                     yy -= weather.height;
                 });
             }
-            Piece(Hud.Temperature, s.showTemperature, x, 200f, ref y, 26f, (ref float yy) =>
+            Piece(Hud.Temperature, s.showTemperature && !dial, x, 200f, ref y, 26f, (ref float yy) =>
             {
                 Rect temp = new Rect(x - 100f, yy - 26f, 293f, 26f);
                 Text.Anchor = TextAnchor.MiddleRight;

@@ -45,6 +45,7 @@ namespace RimWorldReplicaHudEditor
         public const string Mouseover = "mouseover";
         public const string PawnHud = "pawnHud";
         public const string BodyHealth = "bodyHealth";
+        public const string SkyDialKey = "skyDial";
         public const string Toggles = "toggles";
         public const string TimeSpeed = "timeSpeed";
         public const string Date = "date";
@@ -76,6 +77,8 @@ namespace RimWorldReplicaHudEditor
             new HudElement { key = Conditions, label = "Game conditions", pivot = Pivot.BottomRight, parent = Controls, bounds = () => ReadoutsPatch.BoundsOf(Conditions) },
             new HudElement { key = Mouseover, label = "Mouse-over readout", pivot = Pivot.BottomLeft,
                 bounds = () => new Rect(10f, UI.screenHeight - 65f - 115f, 280f, 115f) },
+            new HudElement { key = SkyDialKey, label = "Sky dial", pivot = Pivot.BottomRight,
+                bounds = () => RimWorldReplicaHudEditorMod.Settings.skyDial ? SkyDial.HomeRect : (Rect?)null },
             new HudElement { key = PawnHud, label = "Pawn HUD", pivot = Pivot.BottomLeft, scalable = false, bounds = () => PawnHudPanel.LastRect },
             new HudElement { key = BodyHealth, label = "Body health", pivot = Pivot.TopLeft, scalable = false, bounds = () => BodyHealthPanel.LastRect },
         };

@@ -2,7 +2,5 @@ Icons in Textures/ReplicaMB are from https://game-icons.net, licensed under CC B
 (https://creativecommons.org/licenses/by/3.0/). Resized to 128px.
 
 icon	author
-cardboard-box	delapouite
 hammer-nails	lorc
-rocket	lorc
 treasure-map	lorc

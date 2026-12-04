@@ -16,7 +16,7 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Away missions: give a shuttle a crew and a list of supplies, load it all with one click, and let the crew take food, medicine and drugs from their shuttle when they need them (Odyssey).
+  <description>Away missions: the shuttle's Set to load window remembers its crew and supplies and opens with them ticked next time, and the crew take food, medicine and drugs from their shuttle when they need them (Odyssey).
 
 Blueprints: copy part of your base (buildings, floors and the bills on workbenches) and build it again anywhere. Workbenches get their bills back once they're built.
 

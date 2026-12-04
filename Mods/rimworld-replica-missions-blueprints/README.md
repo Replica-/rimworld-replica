@@ -4,13 +4,14 @@ A RimWorld 1.7 mod with two parts: away-mission settings for shuttles, and bluep
 
 ## Away missions
 
-Needs the Odyssey DLC (its player shuttle). Select a shuttle to see two new buttons:
+Needs the Odyssey DLC (its player shuttle). The shuttle's own **Set to load** window remembers your choices:
 
-- **Mission...** sets the shuttle's crew and supplies.
-  - **Crew:** tick the colonists, mechs and animals who go on this mission.
-  - **Supplies:** add items with **+ Add supply** (searchable; items you have in storage are listed first) and set how many of each to keep in the shuttle. Each line shows how many are aboard and how many are in storage.
-- **Load mission** loads whatever is missing: it queues the supplies not yet aboard and sends the crew to board, using the game's own loading. It tells you if there isn't enough of something, or if a crew member can't board right now.
-- The shuttle's own load window also opens with the mission's crew and missing supplies already ticked.
+- Pick the crew and items as usual and press **Accept**. Those choices become the shuttle's mission.
+- Next time you open **Set to load**, the mission's crew and whatever supplies are missing from the shuttle are already ticked. Change anything you like and press Accept again; the mission is updated to match.
+- **Reset** clears the window as usual, for a one-off load.
+- Two options sit between Cancel and Reset:
+  - **Remember as mission** (on by default): untick it before pressing Accept to forget the mission.
+  - **Crew use shuttle supplies:** see below.
 - The shuttle's info panel shows how much of the mission is ready: crew aboard and supplies stocked.
 
 ### Crew use the shuttle's supplies
@@ -21,7 +22,7 @@ While they're on the same map as their shuttle, crew take what they need from it
 - **Medicine and other carried items:** anything set in a pawn's "carry in inventory" settings (Gear tab), such as medicine, is topped up from the shuttle.
 - **Drugs:** drugs due under the pawn's drug policy are taken from the shuttle.
 
-Turn this off for one shuttle in its Mission window, or for each kind of supply in Mod Settings.
+Turn this off for one shuttle with **Crew use shuttle supplies** in its Set to load window, or for each kind of supply in Mod Settings.
 
 ## Blueprints
 

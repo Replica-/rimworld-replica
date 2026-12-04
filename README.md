@@ -5,7 +5,7 @@ My RimWorld 1.7 mods, one workspace. Each mod lives in its own folder under `Mod
 | Mod | Folder | What it does |
 |---|---|---|
 | [RimWorld Replica Portraits & Markers](Mods/rimworld-replica-portraits-markers/README.md) | `Mods/rimworld-replica-portraits-markers` | Mechs and animals on the colonist bar, adjustable bar layout and portraits, need bars, colour-coded mood, work-target and weapon icons, lighting, and markers (by hand or by rules) on portraits and over pawns. Settings with a live preview. |
-| [RimWorld Replica Missions & Blueprints](Mods/rimworld-replica-missions-blueprints/README.md) | `Mods/rimworld-replica-missions-blueprints` | Shuttle away missions: a set crew and supplies, one-click loading, and crew taking food, medicine and drugs from their shuttle. Blueprints: copy part of your base (buildings, floors and workbench bills) and build it again anywhere. |
+| [RimWorld Replica Missions & Blueprints](Mods/rimworld-replica-missions-blueprints/README.md) | `Mods/rimworld-replica-missions-blueprints` | Shuttle away missions: the Set to load window remembers the crew and supplies, and crew take food, medicine and drugs from their shuttle. Blueprints: copy part of your base (buildings, floors and workbench bills) and build it again anywhere. |
 
 ## Setup
 

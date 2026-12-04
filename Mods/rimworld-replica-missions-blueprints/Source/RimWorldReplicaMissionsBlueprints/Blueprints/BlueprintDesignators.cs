@@ -16,7 +16,7 @@ namespace RimWorldReplicaMissionsBlueprints
         {
             defaultLabel = "Copy blueprint";
             defaultDesc = "Drag over your buildings to save them as a blueprint: walls, furniture, workbenches, floors and the bills (work orders) on each workbench. Place it anywhere with Place blueprint.";
-            icon = MissionTextures.CopyBlueprint;
+            icon = MBTextures.CopyBlueprint;
             useMouseIcon = true;
             soundDragSustain = SoundDefOf.Designate_DragStandard;
             soundDragChanged = SoundDefOf.Designate_DragStandard_Changed;
@@ -94,7 +94,7 @@ namespace RimWorldReplicaMissionsBlueprints
         {
             defaultLabel = "Place blueprint";
             defaultDesc = "Place one of your saved blueprints. Q and E rotate it. Colonists build it like any other blueprint, and workbenches get their bills back when they're finished.";
-            icon = MissionTextures.PlaceBlueprint;
+            icon = MBTextures.PlaceBlueprint;
             useMouseIcon = true;
             soundSucceeded = SoundDefOf.Designate_PlaceBuilding;
         }

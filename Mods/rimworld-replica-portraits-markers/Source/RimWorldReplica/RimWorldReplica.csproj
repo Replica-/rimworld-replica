@@ -3,6 +3,6 @@
   <PropertyGroup>
     <RootNamespace>RimWorldReplica</RootNamespace>
     <AssemblyName>RimWorldReplica</AssemblyName>
-    <OutputPath>..\..\1.6\Assemblies\</OutputPath>
+    <OutputPath>..\..\$(GameVersion)\Assemblies\</OutputPath>
   </PropertyGroup>
 </Project>

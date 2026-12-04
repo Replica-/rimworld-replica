@@ -1,6 +1,6 @@
 # RimWorld Replica Portraits & Markers
 
-A RimWorld 1.6 mod that improves the colonist bar and lets you put markers on pawns. It replaces four mods with one:
+A RimWorld 1.7 mod that improves the colonist bar and lets you put markers on pawns. It replaces four mods with one:
 
 - [DHM] Control Bar Plus
 - [NL] Dynamic Portraits
@@ -50,6 +50,13 @@ then delete this comment's start and end lines so the images show on GitHub.
 - 274 icons from [game-icons.net](https://game-icons.net), plus the game's own item, weapon, apparel, animal and building icons. Every icon can be coloured, with an optional round background.
 - A starter set is ready to use: Star, Doctor, Fighter, Crafter, Cook, Hungry, Tired, Break risk, Bleeding and Biosculpting.
 - Markers set by hand are saved with your game.
+- The order of your marker list is their priority. Use the arrows to reorder it. Higher markers show first everywhere.
+
+### Form Caravan screen
+
+- Each pawn's row shows their markers. Choose which markers show there with the caravan toggle on each marker.
+- The pawns are sorted by marker when the screen opens: pawns with your highest-priority marker first, pawns without markers last. You can turn this off, or pick another sort there.
+- "Markers" is also added to the game's sort menus, including on the trade screen.
 
 ### Settings with a live preview
 
@@ -57,12 +64,12 @@ Open **Options > Mod Settings > RimWorld Replica Portraits & Markers**. The sett
 
 ## Requirements
 
-- RimWorld 1.6
+- RimWorld 1.7
 - [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
 
 ## Building
 
-See the [workspace README](../../README.md). In VS Code, run **Build all mods** (Ctrl+Shift+B). The DLL goes into `1.6/Assemblies`. Restart RimWorld afterwards.
+See the [workspace README](../../README.md). In VS Code, run **Build all mods** (Ctrl+Shift+B). The DLL goes into `1.7/Assemblies`. Restart RimWorld afterwards.
 
 ## Credits
 

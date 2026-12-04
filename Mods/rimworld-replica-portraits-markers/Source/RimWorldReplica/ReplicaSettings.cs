@@ -156,6 +156,8 @@ namespace RimWorldReplica
         public bool pawnMarkerVertical = false;
         public float pawnMarkerSize = 0.45f;     // in map cells
         public float pawnMarkerHeight = 0.9f;    // distance from the pawn's centre, in cells
+        public bool markersOnCaravan = true;     // on the pawn rows of the Form Caravan screen
+        public bool caravanSortByMarkers = true; // sort that screen's pawns by marker (list order = priority)
 
         public ReplicaSettings()
         {
@@ -337,6 +339,8 @@ namespace RimWorldReplica
             Scribe_Values.Look(ref portraitMarkerOffsetY, "portraitMarkerOffsetY", 0f);
             Scribe_Values.Look(ref pawnMarkerPlace, "pawnMarkerPlace", PawnMarkerPlace.Above);
             Scribe_Values.Look(ref pawnMarkerVertical, "pawnMarkerVertical", false);
+            Scribe_Values.Look(ref markersOnCaravan, "markersOnCaravan", true);
+            Scribe_Values.Look(ref caravanSortByMarkers, "caravanSortByMarkers", true);
 
             Scribe_Values.Look(ref settingsVersion, "settingsVersion", 1);
             if (Scribe.mode == LoadSaveMode.LoadingVars && markers == null)

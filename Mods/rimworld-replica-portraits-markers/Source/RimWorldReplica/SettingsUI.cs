@@ -369,7 +369,11 @@ namespace RimWorldReplica
             y.Header("Where markers show");
             ToggleRow(y,
                 (Icons.Bar, "On portraits", () => S.markersOnPortraits, v => S.markersOnPortraits = v, "Show markers on colonist-bar portraits."),
-                (Icons.Animal, "Over pawns", () => S.markersOnPawns, v => S.markersOnPawns = v, "Show markers above the pawn on the map."));
+                (Icons.Animal, "Over pawns", () => S.markersOnPawns, v => S.markersOnPawns = v, "Show markers above the pawn on the map."),
+                (Icons.Caravan, "Caravan screen", () => S.markersOnCaravan, v => S.markersOnCaravan = v, "Show markers on each pawn's row in the Form Caravan screen."));
+            ToggleRow(y,
+                (Icons.Stats, "Sort caravan by markers", () => S.caravanSortByMarkers, v => S.caravanSortByMarkers = v,
+                    "When the Form Caravan screen opens, sort its pawns by marker: pawns with the marker highest in your list first, pawns without markers last. You can still pick another sort there, and \"Markers\" is in every sort menu."));
             if (S.markersOnPortraits)
             {
                 y.Label("On the portrait: click a spot");
@@ -394,14 +398,26 @@ namespace RimWorldReplica
 
             // ---- Markers ----
             y.Header("Your markers");
-            y.Note("Click an icon to change it, and a swatch to change its colour. Put markers on pawns with the Markers button that appears when you select one.");
+            y.Note("Click an icon to change it, and a swatch to change its colour. Put markers on pawns with the Markers button that appears when you select one. The list order is the marker priority: higher markers show first and sort first on the caravan screen. Use the arrows to reorder.");
             Marker remove = null;
-            foreach (Marker m in S.markers)
+            int moveFrom = -1, moveTo = -1;
+            for (int i = 0; i < S.markers.Count; i++)
             {
-                Marker marker = m;
+                Marker marker = S.markers[i];
                 Rect row = y.Row(36f);
                 Widgets.DrawHighlightIfMouseover(row);
                 float x = row.x;
+
+                // Priority arrows
+                if (i > 0 && Widgets.ButtonImage(new Rect(x, row.y + 2f, 16f, 16f), TexButton.ReorderUp, true, "Higher priority"))
+                {
+                    moveFrom = i; moveTo = i - 1;
+                }
+                if (i < S.markers.Count - 1 && Widgets.ButtonImage(new Rect(x, row.y + 18f, 16f, 16f), TexButton.ReorderDown, true, "Lower priority"))
+                {
+                    moveFrom = i; moveTo = i + 1;
+                }
+                x += 20f;
 
                 Rect iconRect = new Rect(x, row.y + 2f, 32f, 32f);
                 MarkerDraw.DrawMarker(iconRect, marker, 1f, false);
@@ -433,12 +449,22 @@ namespace RimWorldReplica
                 x += 32f;
                 if (SmallToggle(new Rect(x, row.y + 4f, 28f, 28f), Icons.Animal, marker.onPawn, "Show this marker over the pawn on the map"))
                     marker.onPawn = !marker.onPawn;
+                x += 32f;
+                if (SmallToggle(new Rect(x, row.y + 4f, 28f, 28f), Icons.Caravan, marker.onCaravan, "Show this marker on the Form Caravan screen (and use it for sorting there)"))
+                    marker.onCaravan = !marker.onCaravan;
                 x += 40f;
 
                 if (Widgets.ButtonImage(new Rect(x, row.y + 8f, 20f, 20f), TexButton.Delete, true, "Delete this marker"))
                 {
                     remove = marker;
                 }
+            }
+            if (moveFrom >= 0)
+            {
+                Marker moved = S.markers[moveFrom];
+                S.markers.RemoveAt(moveFrom);
+                S.markers.Insert(moveTo, moved);
+                MarkerComponent.Version++;
             }
             if (remove != null)
             {

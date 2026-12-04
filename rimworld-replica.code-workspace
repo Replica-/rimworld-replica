@@ -36,7 +36,7 @@
       {
         "label": "Launch RimWorld",
         "type": "process",
-        "command": "D:/SteamLibrary/steamapps/common/RimWorld/RimWorldWin64.exe",
+        "command": "D:/SteamLibrary/steamapps/common/RimWorld/RimWorld.exe",
         "problemMatcher": []
       },
       {

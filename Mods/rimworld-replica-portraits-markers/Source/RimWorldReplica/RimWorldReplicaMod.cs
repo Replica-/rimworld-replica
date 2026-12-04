@@ -13,7 +13,7 @@ namespace RimWorldReplica
         {
             Instance = this;
             Settings = GetSettings<ReplicaSettings>();
-            new Harmony("replica.rimworldreplica").PatchAll();
+            new Harmony("replica.rimworldreplica").PatchAll(typeof(RimWorldReplicaMod).Assembly);
             Log.Message("[RimWorld Replica] Loaded!");
         }
 

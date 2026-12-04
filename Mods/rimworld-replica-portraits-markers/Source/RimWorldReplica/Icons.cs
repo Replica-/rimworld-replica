@@ -158,5 +158,6 @@ namespace RimWorldReplica
         public static Texture2D Animal => Thing("Kibble");
         public static Texture2D Mech => Thing("MechanoidPlates", "UI/Buttons/ShowRoomStats");
         public static Texture2D Box => Thing("WoodLog");
+        public static Texture2D Caravan => TryTex("UI/Commands/FormCaravan") ?? Thing("Pemmican", "UI/Buttons/ShowRoomStats");
     }
 }

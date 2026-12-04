@@ -31,7 +31,7 @@ Write-File "$modDir\About\About.xml" @"
   <author>Replica</author>
   <packageId>$packageId</packageId>
   <supportedVersions>
-    <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <modDependencies>
     <li>
@@ -49,7 +49,7 @@ Write-File "$modDir\About\About.xml" @"
 Write-File "$modDir\README.md" @"
 # $Title
 
-A RimWorld 1.6 mod.
+A RimWorld 1.7 mod.
 
 ## Features
 
@@ -57,12 +57,12 @@ A RimWorld 1.6 mod.
 
 ## Requirements
 
-- RimWorld 1.6
+- RimWorld 1.7
 - [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
 
 ## Building
 
-See the [workspace README](../../README.md). In VS Code, run **Build all mods** (Ctrl+Shift+B). The DLL goes into ``1.6/Assemblies``. Restart RimWorld afterwards.
+See the [workspace README](../../README.md). In VS Code, run **Build all mods** (Ctrl+Shift+B). The DLL goes into ``1.7/Assemblies``. Restart RimWorld afterwards.
 "@
 
 New-Item -ItemType Directory -Force "$modDir\Defs" | Out-Null
@@ -74,7 +74,7 @@ Write-File "$modDir\Source\$ns\$ns.csproj" @"
   <PropertyGroup>
     <RootNamespace>$ns</RootNamespace>
     <AssemblyName>$ns</AssemblyName>
-    <OutputPath>..\..\1.6\Assemblies\</OutputPath>
+    <OutputPath>..\..\`$(GameVersion)\Assemblies\</OutputPath>
   </PropertyGroup>
 </Project>
 "@
@@ -89,7 +89,7 @@ namespace $ns
     {
         public ${ns}Mod(ModContentPack content) : base(content)
         {
-            new Harmony("$packageId").PatchAll();
+            new Harmony("$packageId").PatchAll(typeof(${ns}Mod).Assembly);
             Log.Message("[$Title] Loaded!");
         }
     }

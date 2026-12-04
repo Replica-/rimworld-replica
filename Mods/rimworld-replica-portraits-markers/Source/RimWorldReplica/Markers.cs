@@ -35,6 +35,7 @@ namespace RimWorldReplica
         public Color backgroundColour = new Color(0.15f, 0.15f, 0.15f, 0.85f);
         public bool onPortrait = true;
         public bool onPawn = true;
+        public bool onCaravan = true;
 
         public Texture2D Texture => Icons.FromKey(icon);
 
@@ -48,6 +49,7 @@ namespace RimWorldReplica
             Scribe_Values.Look(ref backgroundColour, "backgroundColour", new Color(0.15f, 0.15f, 0.15f, 0.85f));
             Scribe_Values.Look(ref onPortrait, "onPortrait", true);
             Scribe_Values.Look(ref onPawn, "onPawn", true);
+            Scribe_Values.Look(ref onCaravan, "onCaravan", true);
         }
     }
 
@@ -261,6 +263,9 @@ namespace RimWorldReplica
                 entry.tick = now;
                 entry.version = Version;
                 Rebuild(pawn, entry.markers);
+                // Settings list order is the priority order everywhere.
+                List<Marker> order = RimWorldReplicaMod.Settings.markers;
+                entry.markers.Sort((a, b) => order.IndexOf(a).CompareTo(order.IndexOf(b)));
             }
             return entry.markers;
         }

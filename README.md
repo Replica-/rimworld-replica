@@ -1,6 +1,6 @@
 # RimWorld Replica
 
-My RimWorld 1.6 mods, one workspace. Each mod lives in its own folder under `Mods/`.
+My RimWorld 1.7 mods, one workspace. Each mod lives in its own folder under `Mods/`.
 
 | Mod | Folder | What it does |
 |---|---|---|
@@ -8,13 +8,13 @@ My RimWorld 1.6 mods, one workspace. Each mod lives in its own folder under `Mod
 
 ## Setup
 
-- RimWorld at `D:\SteamLibrary\steamapps\common\RimWorld` and the Harmony mod from the Steam Workshop. If either moves, change the paths in `Directory.Build.props`.
-- .NET SDK 8 (builds the .NET Framework 4.7.2 DLLs RimWorld needs).
+- RimWorld 1.7 at `D:\SteamLibrary\steamapps\common\RimWorld` and the Harmony mod from the Steam Workshop. If either moves, change the paths in `Directory.Build.props`.
+- .NET SDK 10. RimWorld 1.7 runs on .NET 10, and the mods compile against the game's API from the [Krafs.Rimworld.Ref](https://www.nuget.org/packages/Krafs.Rimworld.Ref) package. When the game updates, change `RimWorldRefVersion` (and `GameVersion` for a new major version) in `Directory.Build.props`.
 - Open `rimworld-replica.code-workspace` in VS Code.
 
 ## Everyday use (VS Code: Terminal > Run Task)
 
-- **Build all mods** (Ctrl+Shift+B): builds every mod into its `1.6/Assemblies` folder.
+- **Build all mods** (Ctrl+Shift+B): builds every mod into its `1.7/Assemblies` folder.
 - **Build and launch RimWorld**.
 - **Link mods into RimWorld**: links each `Mods/*` folder into the game's `Mods` folder, so the game loads them straight from here. Run it after cloning on a new PC.
 - **New mod**: asks for a folder name and title, then creates the mod (About.xml, README, C# project with Harmony, Defs), adds it to the solution and workspace, and links it into the game.

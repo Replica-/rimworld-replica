@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Sort option on the caravan, trade and transport screens: pawns with markers first, by marker priority. -->
+  <TransferableSorterDef>
+    <defName>Replica_Markers</defName>
+    <label>markers</label>
+    <comparerClass>RimWorldReplica.TransferableComparer_Markers</comparerClass>
+  </TransferableSorterDef>
+</Defs>

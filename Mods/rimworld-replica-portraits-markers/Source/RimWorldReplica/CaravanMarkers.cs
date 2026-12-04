@@ -64,7 +64,7 @@ namespace RimWorldReplica
         {
             ReplicaSettings s = RimWorldReplicaMod.Settings;
             if (!s.markersOnCaravan || !(trad?.AnyThing is Pawn pawn)) return;
-            if (!Find.WindowStack.IsOpen<Dialog_FormCaravan>()) return;
+            if (!Find.WindowStack.IsOpen<Dialog_FormCaravan>() && !Find.WindowStack.IsOpen<Dialog_LoadTransporters>()) return;
             List<Marker> list = CaravanMarkers.For(pawn);
             if (list.Count == 0) return;
 
@@ -100,6 +100,27 @@ namespace RimWorldReplica
             if (widget == null) return;
             sorter1(widget) = ReplicaSorterDefOf.Replica_Markers;
             sorter2(widget) = TransferableSorterDefOf.Category; // then colonists, animals, mechs as usual
+        }
+    }
+
+    // The same default sort for the pawns tab of "Set to load" (shuttles and transport pods).
+    [HarmonyPatch(typeof(Dialog_LoadTransporters), "CalculateAndRecacheTransferables")]
+    public static class LoadTransportersDefaultSortPatch
+    {
+        private static readonly AccessTools.FieldRef<Dialog_LoadTransporters, TransferableOneWayWidget> pawnsTransfer =
+            AccessTools.FieldRefAccess<Dialog_LoadTransporters, TransferableOneWayWidget>("pawnsTransfer");
+        private static readonly AccessTools.FieldRef<TransferableOneWayWidget, TransferableSorterDef> sorter1 =
+            AccessTools.FieldRefAccess<TransferableOneWayWidget, TransferableSorterDef>("sorter1");
+        private static readonly AccessTools.FieldRef<TransferableOneWayWidget, TransferableSorterDef> sorter2 =
+            AccessTools.FieldRefAccess<TransferableOneWayWidget, TransferableSorterDef>("sorter2");
+
+        public static void Postfix(Dialog_LoadTransporters __instance)
+        {
+            if (!RimWorldReplicaMod.Settings.caravanSortByMarkers || ReplicaSorterDefOf.Replica_Markers == null) return;
+            TransferableOneWayWidget widget = pawnsTransfer(__instance);
+            if (widget == null) return;
+            sorter1(widget) = ReplicaSorterDefOf.Replica_Markers;
+            sorter2(widget) = TransferableSorterDefOf.Category;
         }
     }
 }

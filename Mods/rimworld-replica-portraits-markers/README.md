@@ -52,10 +52,10 @@ then delete this comment's start and end lines so the images show on GitHub.
 - Markers set by hand are saved with your game.
 - The order of your marker list is their priority. Use the arrows to reorder it. Higher markers show first everywhere.
 
-### Form Caravan screen
+### Form Caravan and Set to load
 
-- Each pawn's row shows their markers. Choose which markers show there with the caravan toggle on each marker.
-- The pawns are sorted by marker when the screen opens: pawns with your highest-priority marker first, pawns without markers last. You can turn this off, or pick another sort there.
+- In the Form Caravan screen and the Set to load window (shuttles and transport pods), each pawn's row shows their markers. Choose which markers show there with the caravan toggle on each marker.
+- The pawns are sorted by marker when either window opens: pawns with your highest-priority marker first, pawns without markers last. You can turn this off, or pick another sort there.
 - "Markers" is also added to the game's sort menus, including on the trade screen.
 
 ### Settings with a live preview

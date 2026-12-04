@@ -140,7 +140,26 @@ namespace RimWorldReplicaDefensivePositions
             Messages.Message("Released \"" + set.name + "\": " + n + (n == 1 ? " pawn" : " pawns") + " undrafted.", MessageTypeDefOf.SilentInput, false);
         }
 
-        // Spots and lines to each pawn, while hovering a set's button.
+        // Ask for a set's spots to be drawn this frame. Safe to call from GUI code (buttons, menus, windows):
+        // the drawing itself happens in MapComponentUpdate, where map overlays can be drawn.
+        private PositionSet previewSet;
+        private int previewFrame = -1;
+
+        public void ShowPreview(PositionSet set)
+        {
+            previewSet = set;
+            previewFrame = Time.frameCount;
+        }
+
+        public override void MapComponentUpdate()
+        {
+            if (previewSet != null && Time.frameCount - previewFrame <= 1 && Find.CurrentMap == map && sets.Contains(previewSet))
+            {
+                DrawPreview(previewSet);
+            }
+        }
+
+        // Spots and lines to each pawn (call only from Update-time code; GUI code uses ShowPreview).
         public void DrawPreview(PositionSet set)
         {
             var cells = new List<IntVec3>();
@@ -159,7 +178,12 @@ namespace RimWorldReplicaDefensivePositions
         // Optional hotkeys: Options > Keyboard > "Man position set 1..5".
         public override void MapComponentOnGUI()
         {
-            if (Find.CurrentMap != map || Event.current.type != EventType.KeyDown) return;
+            if (Find.CurrentMap != map) return;
+            if (RimWorldReplicaDefensivePositionsMod.Settings.showScreenPanel && !Find.UIRoot.screenshotMode.FiltersCurrentEvent)
+            {
+                QuickPanel.Draw(this);
+            }
+            if (Event.current.type != EventType.KeyDown) return;
             for (int i = 0; i < DPKeys.ManSet.Length && i < sets.Count; i++)
             {
                 KeyBindingDef key = DPKeys.ManSet[i];

@@ -56,7 +56,7 @@ namespace RimWorldReplicaDefensivePositions
             foreach (PositionSet s in comp.sets)
             {
                 PositionSet set = s;
-                options.Add(new FloatMenuOption("Man \"" + set.name + "\" (" + set.Summary + ")", () => comp.Man(set), mouseoverGuiAction: _ => comp.DrawPreview(set)));
+                options.Add(new FloatMenuOption("Man \"" + set.name + "\" (" + set.Summary + ")", () => comp.Man(set), mouseoverGuiAction: _ => comp.ShowPreview(set)));
             }
             foreach (PositionSet s in comp.sets)
             {
@@ -122,7 +122,7 @@ namespace RimWorldReplicaDefensivePositions
                     defaultDesc = "Draft everyone in \"" + set.name + "\" (" + set.Summary + ") and send them to their saved positions. Hover to see the spots.\n\nRight-click to release (undraft) the set or manage sets.",
                     icon = DPTextures.Man,
                     action = () => comp.Man(set),
-                    onHover = () => comp.DrawPreview(set),
+                    onHover = () => comp.ShowPreview(set),
                     groupKey = 7310 + set.GetHashCode() % 1000,
                     rightClick = () => new[]
                     {
@@ -230,7 +230,7 @@ namespace RimWorldReplicaDefensivePositions
                 PositionSet set = sets[i];
                 Rect row = new Rect(0f, y, view.width, rowH);
                 Widgets.DrawHighlightIfMouseover(row);
-                if (Mouse.IsOver(row)) comp.DrawPreview(set);
+                if (Mouse.IsOver(row)) comp.ShowPreview(set);
                 if (i > 0 && Widgets.ButtonImage(new Rect(row.x, row.y + 10f, 16f, 16f), TexButton.ReorderUp, true, "Move up")) moveUp = i;
                 Text.Anchor = TextAnchor.MiddleLeft;
                 Widgets.Label(new Rect(row.x + 20f, row.y, 24f, rowH), (i + 1).ToString());

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <KeyBindingDef>
+    <defName>Replica_ToggleHudEdit</defName>
+    <label>HUD edit mode</label>
+    <category>MainTabs</category>
+  </KeyBindingDef>
+</Defs>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Game references and shared settings come from Directory.Build.props at the workspace root. -->
+  <PropertyGroup>
+    <RootNamespace>RimWorldReplicaHudEditor</RootNamespace>
+    <AssemblyName>RimWorldReplicaHudEditor</AssemblyName>
+    <OutputPath>..\..\$(GameVersion)\Assemblies\</OutputPath>
+  </PropertyGroup>
+</Project>

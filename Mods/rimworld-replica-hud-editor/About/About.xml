@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimWorld Replica UI</name>
+  <author>Replica</author>
+  <packageId>replica.rimworldreplicahudeditor</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>The UI features I use from several UI mods, in one mod. HUD edit mode: drag, resize or hide the colonist bar, resources, messages, alerts, letters and the time/weather block. Main tab buttons: reorder, move to a top bar or hide. Turn bottom-right readouts on or off. Colour theme for windows and panels. A pawn HUD beside the inspect pane and a body health picture beside the Health tab. Architect search across all categories, material counts when choosing what to build from, quality colours in trade lists, a day/night bar on the Schedule tab, and a colony wealth breakdown.</description>
+</ModMetaData>

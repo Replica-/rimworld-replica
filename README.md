@@ -7,6 +7,7 @@ My RimWorld 1.7 mods, one workspace. Each mod lives in its own folder under `Mod
 | [RimWorld Replica Portraits & Markers](Mods/rimworld-replica-portraits-markers/README.md) | `Mods/rimworld-replica-portraits-markers` | Mechs and animals on the colonist bar, adjustable bar layout and portraits, need bars, colour-coded mood, work-target and weapon icons, lighting, and markers (by hand or by rules) on portraits and over pawns. Settings with a live preview. |
 | [RimWorld Replica Missions & Blueprints](Mods/rimworld-replica-missions-blueprints/README.md) | `Mods/rimworld-replica-missions-blueprints` | Shuttle away missions: the Set to load window remembers the crew and supplies, and crew take food, medicine and drugs from their shuttle. Blueprints: copy part of your base (buildings, floors and workbench bills) and build it again anywhere. |
 | [RimWorld Replica Defensive Positions](Mods/rimworld-replica-defensive-positions/README.md) | `Mods/rimworld-replica-defensive-positions` | Named sets of defensive positions: one click or a hotkey drafts the pawns in a set and sends them to their saved spots. |
+| [RimWorld Replica UI](Mods/rimworld-replica-hud-editor/README.md) | `Mods/rimworld-replica-hud-editor` | HUD edit mode (drag, resize or hide parts of the screen), main tab bar arranging, readout toggles, colour theme, pawn HUD, body health picture, architect search across categories, material counts, quality colours, schedule time bar and a wealth breakdown. Replaces eight UI mods. |
 
 ## Setup
 

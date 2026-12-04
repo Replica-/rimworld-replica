@@ -83,9 +83,12 @@ namespace RimWorldReplicaDefensivePositions
             if (locs == null || locs.Count == 0) return false;
 
             Vector2 size = bar.Size;
-            float top = locs.Max(v => v.y) + size.y + LabelSpace * Mathf.Max(0.6f, bar.Scale) + s.belowBarOffset;
-            float left = locs.Min(v => v.x);
-            float right = locs.Max(v => v.x) + size.x;
+            // If the RimWorld Replica UI mod has moved or resized the colonist bar, follow it.
+            Vector2 bottomLeft = HudMove(new Vector2(locs.Min(v => v.x), locs.Max(v => v.y) + size.y + LabelSpace * Mathf.Max(0.6f, bar.Scale)));
+            Vector2 bottomRight = HudMove(new Vector2(locs.Max(v => v.x) + size.x, bottomLeft.y));
+            float top = bottomLeft.y + s.belowBarOffset;
+            float left = bottomLeft.x;
+            float right = bottomRight.x;
             float centre = (left + right) / 2f;
             float maxRow = Mathf.Max(400f, UI.screenWidth - 400f);
 
@@ -115,6 +118,20 @@ namespace RimWorldReplicaDefensivePositions
             }
             if (row.Count > 0) Flush();
             return true;
+        }
+
+        private static System.Func<string, Vector2, Vector2> hudTransform;
+        private static bool hudLooked;
+
+        private static Vector2 HudMove(Vector2 p)
+        {
+            if (!hudLooked)
+            {
+                hudLooked = true;
+                System.Reflection.MethodInfo m = GenTypes.GetTypeInAnyAssembly("RimWorldReplicaHudEditor.Hud")?.GetMethod("TransformPoint");
+                if (m != null) hudTransform = (System.Func<string, Vector2, Vector2>)System.Delegate.CreateDelegate(typeof(System.Func<string, Vector2, Vector2>), m);
+            }
+            return hudTransform == null ? p : hudTransform("colonistBar", p);
         }
 
         private static List<Rect> Column(List<Item> items, DefensivePositionsSettings s)

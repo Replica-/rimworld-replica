@@ -12,12 +12,12 @@ Needs the Odyssey DLC (its player shuttle). The shuttle's own **Set to load** wi
 - Two options sit between Cancel and Reset:
   - **Remember as mission** (on by default): untick it before pressing Accept to forget the mission.
   - **Crew use shuttle supplies:** see below.
-- Between Reset and Accept: **Automatically select travel supplies**, like Form Caravan has. A shuttle has no route when it's loaded, so a slider sets how many **days** to pack for (1 to 30, 7 by default). It picks:
+- At the top of the **Items** tab: **Automatically select travel supplies**, like Form Caravan has. A shuttle has no route when it's loaded, so a **Target days** box beside it sets how many days to pack for (1 to 60, 7 by default). It picks:
   - **Food:** enough for each selected pawn for that many days, from what each will eat (animals get their own feed). It prefers food that won't spoil during the trip, then the nicest meals.
   - **Medicine:** 2 per person, the best their medical care setting allows.
   - **Hemogen packs:** one per two days for hemogenic pawns (Biotech).
 
-  It stays within the shuttle's mass limit, and re-picks when you change who's going or the days. You can still adjust the food and medicine by hand afterwards. It's remembered per shuttle and only works before loading starts.
+  It stays within the shuttle's mass limit, and re-picks when you change who's going or the days. You can still adjust the food and medicine by hand afterwards. It works any time before launch: if loading has started, what's already aboard counts toward the target and only the rest is added. It's remembered per shuttle.
 - The shuttle's info panel shows how much of the mission is ready: crew aboard and supplies stocked.
 
 ### Crew use the shuttle's supplies

@@ -25,7 +25,7 @@ namespace RimWorldReplicaMissionsBlueprints
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Dialog_LoadTransporters, State> states =
             new System.Runtime.CompilerServices.ConditionalWeakTable<Dialog_LoadTransporters, State>();
 
-        public static bool Active(CompShuttleMission comp) => comp != null && comp.autoSelectSupplies && !comp.Transporter.LoadingInProgressOrReadyToLaunch;
+        public static bool Active(CompShuttleMission comp) => comp != null && comp.autoSelectSupplies && comp.Transporter != null;
 
         // Force a re-pick next frame (the checkbox or the days changed).
         public static void Invalidate(Dialog_LoadTransporters dialog) => states.GetOrCreateValue(dialog).key = null;
@@ -66,19 +66,30 @@ namespace RimWorldReplicaMissionsBlueprints
             var medicine = all.Where(t => t.HasAnyThing && t.ThingDef.category != ThingCategory.Pawn && IsMedicine(t.ThingDef)).ToList();
             var food = all.Where(t => t.HasAnyThing && t.ThingDef.category != ThingCategory.Pawn && IsFood(t.ThingDef)).ToList();
             var hemogen = ModsConfig.BiotechActive ? all.Where(t => t.HasAnyThing && t.ThingDef == ThingDefOf.HemogenPack).ToList() : new List<TransferableOneWay>();
-            foreach (TransferableOneWay t in medicine.Concat(food).Concat(hemogen)) t.AdjustTo(0);
+            // Start from what's already aboard (loading may have started); that can't be taken off here anyway.
+            ThingOwner aboard = comp.Transporter.innerContainer;
+            int Aboard(TransferableOneWay t) => t.things.Where(x => aboard.Contains(x)).Sum(x => x.stackCount);
+            foreach (TransferableOneWay t in medicine.Concat(food).Concat(hemogen)) t.AdjustTo(Aboard(t));
             countChanged?.Invoke(dialog, null); // refresh the mass figures before adding
 
             List<Pawn> pawns = TransferableUtility.GetPawnsFromTransferables(all);
             if (pawns.Count == 0) return;
             float massLeft = (float)massCapacityGetter.Invoke(dialog, null) - (float)massUsageGetter.Invoke(dialog, null);
             float days = comp.supplyDays;
+            int medicineAboard = medicine.Sum(t => t.CountToTransfer);
+            int hemogenAboard = hemogen.Sum(t => t.CountToTransfer);
+            float nutritionAboard = food.Sum(t => t.CountToTransfer * t.ThingDef.GetStatValueAbstract(StatDefOf.Nutrition));
 
             // Medicine first, it's light and matters most.
             foreach (Pawn p in pawns.Where(p => p.RaceProps.Humanlike && !p.IsPrisoner))
             {
                 for (int i = 0; i < MedicinePerPerson; i++)
                 {
+                    if (medicineAboard > 0)
+                    {
+                        medicineAboard--;
+                        continue;
+                    }
                     TransferableOneWay best = medicine
                         .Where(t => t.CountToTransfer < t.MaxCount && MedicalCareUtility.AllowsMedicine(p.playerSettings?.medCare ?? MedicalCareCategory.Best, t.ThingDef))
                         .OrderByDescending(t => t.ThingDef.GetStatValueAbstract(StatDefOf.MedicalPotency))
@@ -94,6 +105,9 @@ namespace RimWorldReplicaMissionsBlueprints
                 foreach (Pawn p in pawns.Where(p => p.genes?.GetFirstGeneOfType<Gene_Hemogen>() != null))
                 {
                     int packs = Mathf.CeilToInt(days / 2f);
+                    int credit = Mathf.Min(packs, hemogenAboard);
+                    packs -= credit;
+                    hemogenAboard -= credit;
                     foreach (TransferableOneWay t in hemogen)
                     {
                         int n = Mathf.Min(packs, t.MaxCount - t.CountToTransfer);
@@ -110,6 +124,9 @@ namespace RimWorldReplicaMissionsBlueprints
                 if (need == null || !p.RaceProps.EatsFood || need.MaxLevel <= 0f) continue;
                 float perDay = need.FoodFallPerTickAssumingCategory(HungerCategory.Fed, ignoreMalnutrition: true) * 60000f;
                 float wanted = perDay * days;
+                float credit = Mathf.Min(wanted, nutritionAboard);
+                wanted -= credit;
+                nutritionAboard -= credit;
                 int guard = 0;
                 while (wanted > 0.01f && guard++ < 20)
                 {

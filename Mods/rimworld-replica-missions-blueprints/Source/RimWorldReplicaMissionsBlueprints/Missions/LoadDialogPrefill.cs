@@ -113,34 +113,77 @@ namespace RimWorldReplicaMissionsBlueprints
                 TooltipHandler.TipRegion(r1, "When you press Accept, save the crew and items picked here as this shuttle's mission. Next time this window opens with them already ticked (only what's missing from the shuttle).\n\nUntick to forget the mission.");
                 Widgets.CheckboxLabeled(r2, "Crew use shuttle supplies", ref comp.crewMayUseSupplies);
                 TooltipHandler.TipRegion(r2, "While on the same map as the shuttle, the pawns in its mission take food, medicine (and other \"carry in inventory\" items) and scheduled drugs from it when they need them. See Mod Settings for details.");
+            }
+        }
 
-                // Between Reset and Accept: automatic travel supplies.
-                float aLeft = rect.width / 2f + 80f + 15f;
-                float aRight = rect.width - 160f - 15f;
-                if (aRight - aLeft < 140f) return;
-                Rect a1 = new Rect(aLeft, y - 2f, aRight - aLeft, 22f);
-                Rect a2 = new Rect(aLeft, y + 20f, aRight - aLeft, 22f);
-                bool loading = comp.Transporter.LoadingInProgressOrReadyToLaunch;
+        // ---- "Automatically select travel supplies", at the top of the Items tab (where Form Caravan has it) ----
+
+        private static readonly AccessTools.FieldRef<Dialog_LoadTransporters, TransferableOneWayWidget> itemsTransferRef =
+            AccessTools.FieldRefAccess<Dialog_LoadTransporters, TransferableOneWayWidget>("itemsTransfer");
+        private const float AutoRowHeight = 35f;
+        private static Dialog_LoadTransporters drawing;
+
+        [HarmonyPatch(typeof(Dialog_LoadTransporters), nameof(Dialog_LoadTransporters.DoWindowContents))]
+        public static class MakeRoom
+        {
+            public static void Prefix(Dialog_LoadTransporters __instance)
+            {
+                drawing = null;
+                if (MissionOf(__instance) == null) return;
+                TransferableOneWayWidget items = itemsTransferRef(__instance);
+                if (items == null) return;
+                items.extraHeaderSpace = AutoRowHeight;
+                drawing = __instance;
+            }
+
+            public static void Postfix() => drawing = null;
+        }
+
+        [HarmonyPatch(typeof(TransferableOneWayWidget), nameof(TransferableOneWayWidget.OnGUI), new[] { typeof(Rect), typeof(bool) }, new[] { ArgumentType.Normal, ArgumentType.Out })]
+        public static class AutoSupplyRow
+        {
+            public static void Postfix(TransferableOneWayWidget __instance, Rect inRect)
+            {
+                Dialog_LoadTransporters dialog = drawing;
+                if (dialog == null || __instance != itemsTransferRef(dialog)) return;
+                CompShuttleMission comp = MissionOf(dialog);
+                if (comp == null) return;
+
+                Rect row = new Rect(inRect.x, inRect.y + 37f, inRect.width, AutoRowHeight);
+                Rect box = new Rect(row.x, row.y + 5f, 340f, 24f);
                 bool auto = comp.autoSelectSupplies;
-                Widgets.CheckboxLabeled(a1, "Automatically select travel supplies", ref auto, disabled: loading);
-                TooltipHandler.TipRegion(a1, loading
-                    ? "Only before loading starts. Cancel the load to use this."
-                    : "Pick food and medicine for whoever is selected, for the number of days below: enough food for each pawn (food that won't spoil first), 2 medicine per person and hemogen for hemogenic pawns, within the shuttle's mass limit.\n\nIt re-picks when you change who's going or the days; you can still adjust the food and medicine by hand afterwards.");
+                Widgets.CheckboxLabeled(box, "Automatically select travel supplies", ref auto, placeCheckboxNearText: true);
+                TooltipHandler.TipRegion(box, "Pick food and medicine for whoever is selected, for the number of days on the right: enough food for each pawn (food that won't spoil first), 2 medicine per person and hemogen for hemogenic pawns, within the shuttle's mass limit. Anything already aboard counts.\n\nIt re-picks when you change who's going or the days; you can still adjust food and medicine by hand afterwards.");
                 if (auto != comp.autoSelectSupplies)
                 {
                     comp.autoSelectSupplies = auto;
-                    AutoTravelSupplies.Invalidate(__instance);
+                    AutoTravelSupplies.Invalidate(dialog);
                 }
-                if (comp.autoSelectSupplies && !loading)
+                if (comp.autoSelectSupplies)
                 {
-                    float days = Widgets.HorizontalSlider(a2, comp.supplyDays, 1f, 30f, true, "Supplies for " + Mathf.RoundToInt(comp.supplyDays) + " days", null, null, 1f);
-                    if (!Mathf.Approximately(days, comp.supplyDays))
+                    // "Target days: [ 7 ]"
+                    Rect label = new Rect(box.xMax + 20f, row.y + 5f, 90f, 24f);
+                    Text.Anchor = TextAnchor.MiddleLeft;
+                    Widgets.Label(label, "Target days:");
+                    Text.Anchor = TextAnchor.UpperLeft;
+                    TooltipHandler.TipRegion(label, "How many days of food to pack for (1 to 60).");
+                    if (daysBufferFor != comp)
+                    {
+                        daysBufferFor = comp;
+                        daysBuffer = Mathf.RoundToInt(comp.supplyDays).ToString();
+                    }
+                    int days = Mathf.RoundToInt(comp.supplyDays);
+                    Widgets.TextFieldNumeric(new Rect(label.xMax + 4f, row.y + 5f, 50f, 24f), ref days, ref daysBuffer, 1f, 60f);
+                    if (days != Mathf.RoundToInt(comp.supplyDays))
                     {
                         comp.supplyDays = days;
-                        AutoTravelSupplies.Invalidate(__instance);
+                        AutoTravelSupplies.Invalidate(dialog);
                     }
                 }
             }
+
+            private static CompShuttleMission daysBufferFor;
+            private static string daysBuffer;
         }
     }
 }

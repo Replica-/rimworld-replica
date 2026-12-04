@@ -25,4 +25,8 @@ Restart RimWorld after building: the game only loads mod code at startup.
 
 ## Credits
 
-Marker icons in `Mods/rimworld-replica-portraits-markers/Textures/Replica/Icons` are from [game-icons.net](https://game-icons.net) (Lorc, Delapouite and other contributors), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See that mod's `ICON-CREDITS.txt`.
+Icons in these folders are from [game-icons.net](https://game-icons.net) (Lorc, Delapouite and other contributors), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Each mod's `ICON-CREDITS.txt` lists the author of every icon.
+
+- `Mods/rimworld-replica-portraits-markers/Textures/Replica/Icons` (marker icons)
+- `Mods/rimworld-replica-missions-blueprints/Textures/ReplicaMB` (blueprint buttons)
+- `Mods/rimworld-replica-defensive-positions/Textures/ReplicaDP` (position set buttons)

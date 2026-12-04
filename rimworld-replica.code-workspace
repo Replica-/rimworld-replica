@@ -3,6 +3,7 @@
     { "name": "Workspace (scripts, docs)", "path": "." },
     { "name": "RimWorld Replica Portraits & Markers", "path": "Mods/rimworld-replica-portraits-markers" },
     { "name": "RimWorld Replica Missions & Blueprints", "path": "Mods/rimworld-replica-missions-blueprints" },
+    { "name": "RimWorld Replica Defensive Positions", "path": "Mods/rimworld-replica-defensive-positions" },
     { "name": "RimWorld Data (vanilla defs, read-only reference)", "path": "D:/SteamLibrary/steamapps/common/RimWorld/Data" }
   ],
   "settings": {

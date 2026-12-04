@@ -1,0 +1,7 @@
+Icons in Textures/ReplicaDP are from https://game-icons.net, licensed under CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/). Resized to 128px.
+
+icon	author
+castle	delapouite
+checked-shield	lorc
+flag-objective	delapouite

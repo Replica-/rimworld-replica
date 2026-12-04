@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Unassigned by default: set them in Options > Keyboard. Each mans that position set (in the order shown in Manage position sets). -->
+  <KeyBindingDef>
+    <defName>Replica_ManPositionSet1</defName>
+    <label>man position set 1</label>
+    <category>MainTabs</category>
+  </KeyBindingDef>
+  <KeyBindingDef>
+    <defName>Replica_ManPositionSet2</defName>
+    <label>man position set 2</label>
+    <category>MainTabs</category>
+  </KeyBindingDef>
+  <KeyBindingDef>
+    <defName>Replica_ManPositionSet3</defName>
+    <label>man position set 3</label>
+    <category>MainTabs</category>
+  </KeyBindingDef>
+  <KeyBindingDef>
+    <defName>Replica_ManPositionSet4</defName>
+    <label>man position set 4</label>
+    <category>MainTabs</category>
+  </KeyBindingDef>
+  <KeyBindingDef>
+    <defName>Replica_ManPositionSet5</defName>
+    <label>man position set 5</label>
+    <category>MainTabs</category>
+  </KeyBindingDef>
+</Defs>

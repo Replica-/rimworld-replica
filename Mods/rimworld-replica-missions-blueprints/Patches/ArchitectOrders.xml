@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Add Copy blueprint and Place blueprint to Architect > Orders. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/DesignationCategoryDef[defName="Orders"]/specialDesignatorClasses</xpath>
+    <value>
+      <li>RimWorldReplicaMissionsBlueprints.Designator_CopyBlueprint</li>
+      <li>RimWorldReplicaMissionsBlueprints.Designator_PlaceBlueprint</li>
+    </value>
+  </Operation>
+</Patch>

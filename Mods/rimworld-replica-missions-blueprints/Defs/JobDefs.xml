@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>Replica_TakeFromShuttle</defName>
+    <driverClass>RimWorldReplicaMissionsBlueprints.JobDriver_TakeFromShuttle</driverClass>
+    <reportString>taking supplies from TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+</Defs>

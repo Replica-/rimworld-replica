@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimWorld Replica Missions &amp; Blueprints</name>
+  <author>Replica</author>
+  <packageId>replica.rimworldreplicamissionsblueprints</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>Away missions: give a shuttle a crew and a list of supplies, load it all with one click, and let the crew take food, medicine and drugs from their shuttle when they need them (Odyssey).
+
+Blueprints: copy part of your base (buildings, floors and the bills on workbenches) and build it again anywhere. Workbenches get their bills back once they're built.
+
+Button icons from game-icons.net by Lorc and Delapouite, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).</description>
+</ModMetaData>

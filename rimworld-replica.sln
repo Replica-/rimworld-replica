@@ -7,21 +7,48 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Mods", "Mods", "{F04D1AB2-6
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RimWorldReplica", "Mods\rimworld-replica-portraits-markers\Source\RimWorldReplica\RimWorldReplica.csproj", "{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RimWorldReplicaMissionsBlueprints", "Mods\rimworld-replica-missions-blueprints\Source\RimWorldReplicaMissionsBlueprints\RimWorldReplicaMissionsBlueprints.csproj", "{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
 		Release|Any CPU = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Debug|x64.Build.0 = Debug|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Debug|x86.Build.0 = Debug|Any CPU
 		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Release|x64.ActiveCfg = Release|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Release|x64.Build.0 = Release|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Release|x86.ActiveCfg = Release|Any CPU
+		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A}.Release|x86.Build.0 = Release|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Debug|x64.Build.0 = Debug|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Debug|x86.Build.0 = Debug|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Release|x64.ActiveCfg = Release|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Release|x64.Build.0 = Release|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Release|x86.ActiveCfg = Release|Any CPU
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{9BC7A432-2D9C-488F-8978-2AC27F3CCC5A} = {F04D1AB2-64F7-4CEC-AAC6-6C1CFD7CBF68}
+		{EBDB4DC8-DDB4-45E7-9CD4-63AB32A50B54} = {F04D1AB2-64F7-4CEC-AAC6-6C1CFD7CBF68}
 	EndGlobalSection
 EndGlobal

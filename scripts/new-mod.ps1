@@ -100,12 +100,14 @@ namespace $ns
 dotnet sln (Join-Path $root 'rimworld-replica.sln') add "$modDir\Source\$ns\$ns.csproj" --solution-folder Mods | Out-Null
 
 $wsPath = Join-Path $root 'rimworld-replica.code-workspace'
-$ws = Get-Content $wsPath -Raw | ConvertFrom-Json
-$folders = [System.Collections.ArrayList]@($ws.folders)
-# Insert before the read-only RimWorld Data folder (kept last).
-$folders.Insert([Math]::Max(0, $folders.Count - 1), [pscustomobject]@{ name = $Title; path = "Mods/$Name" })
-$ws.folders = $folders.ToArray()
-[System.IO.File]::WriteAllText($wsPath, ($ws | ConvertTo-Json -Depth 20), $utf8)
+$wsText = [System.IO.File]::ReadAllText($wsPath)
+# Insert a folder line just before the read-only RimWorld Data folder (kept last), keeping the file's own layout.
+$dataLine = [regex]::Match($wsText, '(?m)^([ \t]*)\{ "name": "RimWorld Data[^\r\n]*')
+if (-not $dataLine.Success) { throw "Couldn't find the RimWorld Data folder line in rimworld-replica.code-workspace." }
+$indent = $dataLine.Groups[1].Value
+$titleJson = $Title.Replace('\', '\\').Replace('"', '\"')
+$newLine = $indent + '{ "name": "' + $titleJson + '", "path": "Mods/' + $Name + '" },' + "`n"
+[System.IO.File]::WriteAllText($wsPath, $wsText.Insert($dataLine.Index, $newLine), $utf8)
 
 & (Join-Path $PSScriptRoot 'link-mods.ps1')
 Write-Host "Created Mods\$Name ($packageId). Build with Ctrl+Shift+B in VS Code, then enable it in RimWorld's Mods menu."

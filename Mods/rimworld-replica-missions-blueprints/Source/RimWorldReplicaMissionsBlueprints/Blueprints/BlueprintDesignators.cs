@@ -28,15 +28,48 @@ namespace RimWorldReplicaMissionsBlueprints
             return c.InBounds(Map) && !c.Fogged(Map);
         }
 
+        // On-screen toggles (bottom left, above the Architect menu) for what gets copied.
+        public override void DoExtraGuiControls(float leftX, float bottomY)
+        {
+            var s = RimWorldReplicaMissionsBlueprintsMod.Settings;
+            Rect win = new Rect(leftX, bottomY - 120f, 200f, 120f);
+            Find.WindowStack.ImmediateWindow(73914521, win, WindowLayer.GameUI, () =>
+            {
+                Rect inner = win.AtZero().ContractedBy(8f);
+                Text.Font = GameFont.Small;
+                Widgets.Label(new Rect(inner.x, inner.y, inner.width, 24f), "Copy:");
+                bool b = s.copyBuildings, f = s.copyFloors, w = s.copyBills;
+                Widgets.CheckboxLabeled(new Rect(inner.x, inner.y + 26f, inner.width, 24f), "Buildings", ref b);
+                Widgets.CheckboxLabeled(new Rect(inner.x, inner.y + 52f, inner.width, 24f), "Floors", ref f);
+                if (b)
+                {
+                    Widgets.CheckboxLabeled(new Rect(inner.x, inner.y + 78f, inner.width, 24f), "Workbench bills", ref w);
+                }
+                if (b != s.copyBuildings || f != s.copyFloors || w != s.copyBills)
+                {
+                    s.copyBuildings = b;
+                    s.copyFloors = f;
+                    s.copyBills = w;
+                    s.Write();
+                }
+            });
+        }
+
         public override void DesignateSingleCell(IntVec3 c) => DesignateMultiCell(new[] { c });
 
         public override void DesignateMultiCell(IEnumerable<IntVec3> cells)
         {
             var s = RimWorldReplicaMissionsBlueprintsMod.Settings;
-            SavedBlueprint bp = SavedBlueprint.Capture(Map, cells.ToList(), s.copyFloors, s.copyBills);
+            if (!s.copyBuildings && !s.copyFloors)
+            {
+                Messages.Message("Turn on Buildings or Floors (bottom left) to copy something.", MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            SavedBlueprint bp = SavedBlueprint.Capture(Map, cells.ToList(), s.copyBuildings, s.copyFloors, s.copyBuildings && s.copyBills);
             if (bp.sketch.Entities.Count == 0)
             {
-                Messages.Message("Nothing to copy there: drag over your buildings or built floors.", MessageTypeDefOf.RejectInput, false);
+                string what = s.copyBuildings && s.copyFloors ? "your buildings or built floors" : s.copyBuildings ? "your buildings" : "built floors";
+                Messages.Message("Nothing to copy there: drag over " + what + ".", MessageTypeDefOf.RejectInput, false);
                 return;
             }
             BlueprintComponent comp = BlueprintComponent.Instance;

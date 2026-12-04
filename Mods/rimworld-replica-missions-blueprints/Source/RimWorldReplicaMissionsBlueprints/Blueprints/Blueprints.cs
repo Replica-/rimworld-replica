@@ -66,7 +66,7 @@ namespace RimWorldReplicaMissionsBlueprints
         }
 
         // Copy the player's buildings (and built floors) in these cells.
-        public static SavedBlueprint Capture(Map map, IEnumerable<IntVec3> cells, bool floors, bool bills)
+        public static SavedBlueprint Capture(Map map, IEnumerable<IntVec3> cells, bool buildings, bool floors, bool bills)
         {
             var bp = new SavedBlueprint();
             var seen = new HashSet<Thing>();
@@ -81,6 +81,7 @@ namespace RimWorldReplicaMissionsBlueprints
                         bp.sketch.AddTerrain(terrain, c, wipeIfCollides: false);
                     }
                 }
+                if (!buildings) continue;
                 foreach (Thing thing in c.GetThingList(map))
                 {
                     if (!(thing is Building) || !thing.def.BuildableByPlayer || thing.def.blueprintDef == null) continue;

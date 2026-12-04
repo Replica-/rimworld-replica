@@ -28,11 +28,12 @@ Turn this off for one shuttle in its Mission window, or for each kind of supply 
 Two new tools in **Architect > Orders**:
 
 - **Copy blueprint:** drag over part of your base. It saves the buildings (walls, doors, furniture, workbenches, conduits and so on), the built floors, and the bills (work orders) on every workbench. Give it a name.
+  - While the tool is selected, tick boxes at the bottom left choose what's copied: **Buildings**, **Floors** and **Workbench bills**. Untick Buildings to copy only floors, or untick Floors to leave them out. The choice is remembered.
 - **Place blueprint:** pick a saved blueprint, rotate it with Q and E, and click to place it. A ghost shows where everything goes, red where something is blocked. Colonists build it like any other blueprint.
 - **Bills come back:** when a copied workbench is finished, it gets the bills it had when you copied it: same recipes, counts, ingredient settings and restrictions.
 - **Manage blueprints...** (in the Place blueprint menu) renames, reorders, places or deletes your blueprints.
 
-Blueprints are saved with your game. Copying floors and bills can be turned off in Mod Settings.
+Blueprints are saved with your game. The same Buildings / Floors / bills choices are also in Mod Settings.
 
 ## Requirements
 

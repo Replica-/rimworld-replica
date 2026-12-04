@@ -14,6 +14,7 @@ namespace RimWorldReplicaMissionsBlueprints
         public bool preferShuttleFoodAway = true;  // away from home, eat the shuttle's food before foraging
 
         // Blueprints
+        public bool copyBuildings = true;
         public bool copyFloors = true;
         public bool copyBills = true;
 
@@ -23,6 +24,7 @@ namespace RimWorldReplicaMissionsBlueprints
             Scribe_Values.Look(ref crewUsesShuttleStock, "crewUsesShuttleStock", true);
             Scribe_Values.Look(ref crewUsesShuttleDrugs, "crewUsesShuttleDrugs", true);
             Scribe_Values.Look(ref preferShuttleFoodAway, "preferShuttleFoodAway", true);
+            Scribe_Values.Look(ref copyBuildings, "copyBuildings", true);
             Scribe_Values.Look(ref copyFloors, "copyFloors", true);
             Scribe_Values.Look(ref copyBills, "copyBills", true);
         }
@@ -61,6 +63,8 @@ namespace RimWorldReplicaMissionsBlueprints
             Text.Font = GameFont.Medium;
             list.Label("Blueprints");
             Text.Font = GameFont.Small;
+            list.Label("What Copy blueprint includes (also switchable on screen while copying):");
+            list.CheckboxLabeled("Copy buildings", ref Settings.copyBuildings, "Include walls, doors, furniture, workbenches and so on.");
             list.CheckboxLabeled("Copy floors", ref Settings.copyFloors, "Include built floors when copying a blueprint.");
             list.CheckboxLabeled("Copy bills (work orders)", ref Settings.copyBills,
                 "Remember the bills on workbenches you copy, and add them to the new workbench once it is built.");

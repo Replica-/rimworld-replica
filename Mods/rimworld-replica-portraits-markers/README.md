@@ -1,5 +1,7 @@
 # RimWorld Replica Portraits & Markers
 
+![RimWorld Replica Portraits & Markers](About/Preview.png)
+
 A RimWorld 1.7 mod that improves the colonist bar and lets you put markers on pawns. It replaces four mods with one:
 
 - [DHM] Control Bar Plus

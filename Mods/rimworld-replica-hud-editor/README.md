@@ -1,5 +1,7 @@
 # RimWorld Replica UI
 
+![RimWorld Replica UI](About/Preview.png)
+
 A RimWorld 1.7 mod that gathers the UI features I actually use from several UI mods into one, and adds a HUD edit mode for moving the screen around.
 
 It replaces these mods (turn them off when you use this one):

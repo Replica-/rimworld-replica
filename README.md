@@ -1,5 +1,7 @@
 # RimWorld Replica
 
+![RimWorld Replica](branding/banner.png)
+
 My RimWorld 1.7 mods, one workspace. Each mod lives in its own folder under `Mods/`.
 
 | Mod | Folder | What it does |
@@ -21,6 +23,10 @@ My RimWorld 1.7 mods, one workspace. Each mod lives in its own folder under `Mod
 - **Build and launch RimWorld**.
 - **Link mods into RimWorld**: links each `Mods/*` folder into the game's `Mods` folder, so the game loads them straight from here. Run it after cloning on a new PC.
 - **New mod**: asks for a folder name and title, then creates the mod (About.xml, README, C# project with Harmony, Defs), adds it to the solution and workspace, and links it into the game.
+
+## Branding
+
+Each mod has `About/ModIcon.png` (its icon in the game's mod list) and `About/Preview.png` (the mod list and Steam Workshop picture), plus `branding/banner.png` for this README. They're all drawn by `scripts/make-branding.py`: a shared dark badge, with each mod's own colour and emblem. To change a name, tagline, colour or emblem, edit the `MODS` list in the script and run `python scripts/make-branding.py` (needs Pillow). For a new mod, add an entry with an emblem function.
 
 Restart RimWorld after building: the game only loads mod code at startup.
 

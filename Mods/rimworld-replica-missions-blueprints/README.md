@@ -1,5 +1,7 @@
 # RimWorld Replica Missions & Blueprints
 
+![RimWorld Replica Missions & Blueprints](About/Preview.png)
+
 A RimWorld 1.7 mod with two parts: away-mission settings for shuttles, and blueprints you copy from your base and build again elsewhere.
 
 ## Away missions

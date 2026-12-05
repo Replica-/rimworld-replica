@@ -1,5 +1,7 @@
 # RimWorld Replica Defensive Positions
 
+![RimWorld Replica Defensive Positions](About/Preview.png)
+
 A RimWorld 1.7 mod: save where your pawns should stand in a fight, as several named position sets, and send everyone back to them with one click. Keep a set for each kind of threat, such as "North wall", "Mech cluster" or "Drop pods inside".
 
 ## How it works
